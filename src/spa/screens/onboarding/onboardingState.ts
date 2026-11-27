@@ -1,5 +1,5 @@
 import { createContext, useContext } from 'react'
-import type { Difficulty } from '../../data/types'
+import type { Difficulty } from '@platform/domain/types'
 
 export type OnboardingDraft = {
   competitions: string[]

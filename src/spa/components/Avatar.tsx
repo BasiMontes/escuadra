@@ -1,4 +1,4 @@
-import { cx } from './cx'
+import { cx } from '@platform/design/cx'
 import styles from './Avatar.module.css'
 
 const TONES = 3

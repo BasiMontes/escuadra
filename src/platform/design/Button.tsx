@@ -1,5 +1,5 @@
 import type { ButtonHTMLAttributes, ReactNode } from 'react'
-import { Link } from '../router'
+import { Link } from '@platform/navigation/router'
 import { cx } from './cx'
 import styles from './Button.module.css'
 

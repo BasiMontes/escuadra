@@ -1,4 +1,4 @@
-import type { ChallengeStatus, Difficulty } from '../data/types'
+import type { ChallengeStatus, Difficulty } from './types'
 
 export const DIFFICULTY_LABEL: Record<Difficulty, string> = { facil: 'Fácil', medio: 'Medio', dificil: 'Difícil' }
 

@@ -18,7 +18,7 @@ bun install
 bun run dev          # http://localhost:3000
 ```
 
-Sin configurar nada, la app usa **datos de ejemplo** (`src/spa/data/mock.ts`).
+Sin configurar nada, la app usa **datos de ejemplo** (`src/adapters/mock/mock.ts`).
 Para conectar Supabase copia `.env.example` como `.env` y rellena `NEXT_PUBLIC_SUPABASE_URL` y
 `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
 
@@ -70,25 +70,25 @@ Antes de aprobar una captura nueva, compárala con la pantalla correspondiente d
 ```
 src/
   app/          Rutas de Next: una carpeta por pantalla; la app se pinta solo en el navegador
-  spa/          Escuadra: components, layouts, screens, data, lib y styles
+  spa/          Pantallas de Escuadra, pendientes de pasar a features/
   features/     Base de la plantilla: cuentas, consentimiento y salud (sin usar todavía)
   adapters/     Llamadas a servicios externos
   platform/     Entorno, seguridad y observabilidad
 e2e/            Tests de Playwright
 ```
 
-`src/spa/` se repartirá en las capas de la plantilla (ver [`tasks/plan.md`](tasks/plan.md)).
+El reparto en capas está en marcha: ver [`tasks/mapa-capas.md`](tasks/mapa-capas.md).
 
 ## Convenciones
 
-- **Tokens:** ningún color, borde o sombra suelto en los componentes; todo sale de `src/spa/styles/tokens.css`.
+- **Tokens:** ningún color, borde o sombra suelto en los componentes; todo sale de `src/platform/design/styles/tokens.css`.
 - **Responsive:** por debajo de 1024 px se usa el layout móvil (barra inferior); desde 1024 px, el de
   desktop (barra lateral y cabecera).
 - **`data-testid`:** todo elemento interactivo lleva uno estable con el patrón `pantalla-elemento`
   (`home-comenzar-reto`, `nav-ranking`, `sidebar-crear-reto`…).
 - **Datos:** las pantallas solo usan `useRepository()` / `useLoad()`; nunca importan los datos de ejemplo
   ni Supabase directamente.
-- **Reglas de juego:** viven en `src/spa/lib/game.ts` y tienen tests; la función de servidor de Supabase debe
+- **Reglas de juego:** viven en `src/platform/domain/game.ts` y tienen tests; la función de servidor de Supabase debe
   dar los mismos resultados.
 
 ## Licencia y crédito

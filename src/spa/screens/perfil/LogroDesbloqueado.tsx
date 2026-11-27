@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react'
 import { Star, Sun } from 'lucide-react'
-import { Button } from '../../components/Button'
-import { IconBox } from '../../components/Controls'
-import type { Achievement } from '../../data/types'
+import { Button } from '@platform/design/Button'
+import { IconBox } from '@platform/design/Controls'
+import type { Achievement } from '@platform/domain/types'
 import { ACHIEVEMENT_ICONS } from './achievementStyle'
 import styles from './LogroDesbloqueado.module.css'
 

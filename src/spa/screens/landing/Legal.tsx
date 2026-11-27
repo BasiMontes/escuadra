@@ -1,5 +1,5 @@
-import { Card } from '../../components/Card'
-import { Button } from '../../components/Button'
+import { Card } from '@platform/design/Card'
+import { Button } from '@platform/design/Button'
 import styles from './Legal.module.css'
 
 /** Hueco de los textos legales: todavía no están redactados. */

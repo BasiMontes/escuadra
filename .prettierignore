@@ -152,3 +152,9 @@ guard-manifest.json
 
 # Código de Escuadra pendiente de reordenar (se retira en el salto 2b)
 src/spa/
+src/platform/data/
+src/platform/design/
+src/platform/domain/
+src/platform/layouts/
+src/platform/navigation/
+src/adapters/mock/

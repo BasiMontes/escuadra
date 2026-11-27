@@ -1,9 +1,9 @@
 'use client';
 
 import type { ReactNode } from 'react';
+import { DataProvider } from '@features/datos';
+import { NavigationProvider } from '@platform/navigation/router';
 import { useSyncExternalStore } from 'react';
-import { DataProvider } from '@/spa/data/DataProvider';
-import { NavigationProvider } from '@/spa/router';
 
 const never = () => () => {};
 

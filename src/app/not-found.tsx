@@ -1,3 +1,3 @@
 'use client';
 
-export { NoEncontrada as default } from '@/spa/screens/NoEncontrada';
+export { NoEncontrada as default } from '@platform/layouts/NoEncontrada';

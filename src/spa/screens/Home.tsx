@@ -1,9 +1,9 @@
 import { ArrowRight, Clock, Compass, Flame, Lightbulb, Star } from 'lucide-react'
-import { Button } from '../components/Button'
-import { Card } from '../components/Card'
-import { Tag } from '../components/Tag'
-import { useLoad } from '../data/hooks'
-import { AppShell } from '../layouts/AppShell'
+import { Button } from '@platform/design/Button'
+import { Card } from '@platform/design/Card'
+import { Tag } from '@platform/design/Tag'
+import { useLoad } from '@platform/data/hooks'
+import { AppShell } from '@platform/layouts/AppShell'
 import styles from './Home.module.css'
 
 export function Home() {

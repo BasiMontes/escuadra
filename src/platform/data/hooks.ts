@@ -1,6 +1,6 @@
 import { useCallback, useContext, useEffect, useState } from 'react'
 import { RepoContext } from './context'
-import type { Repository } from './repository'
+import type { Repository } from '@platform/domain/repository'
 
 export function useRepository(): Repository {
   const repo = useContext(RepoContext)

@@ -1,6 +1,6 @@
 # Skill Registry (auto-generated)
 
-> Generated: `2026-11-26T22:51:04.735Z`
+> Generated: `2026-11-27T13:19:10.103Z`
 > Generator: `bun scripts/build-skill-registry.ts`
 > Protocol: `.agents/skills/agentic-dev-core/references/skill-resolver.md`
 
@@ -207,7 +207,7 @@ Skills indexed: 24
 **Compact Rules**:
 - Interface text, commits and chat replies are in Spanish from Spain. The reference design is the Figma file and the screens are replicated as they are.
 - Screens use only `useRepository()` / `useLoad()`; they never import mock data or Supabase directly.
-- Colors, borders and shadows come from `src/spa/styles/tokens.css`. Everything interactive has a `data-testid` shaped `pantalla-elemento`.
+- Colors, borders and shadows come from `src/platform/design/styles/tokens.css`. Everything interactive has a `data-testid` shaped `pantalla-elemento`.
 - Only official challenges count for the ranking and the streak.
 - Screenshots are compared with zero tolerance. Never regenerate them to make a change pass without comparing with the design first.
 

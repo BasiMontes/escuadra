@@ -1,6 +1,6 @@
-import { answersMatch, countsForRanking, hintsBalance, scoreAttempt } from '../lib/game'
+import { answersMatch, countsForRanking, hintsBalance, scoreAttempt } from '@platform/domain/game'
 import * as db from './mock'
-import type { RankingScope, Repository } from './repository'
+import type { RankingScope, Repository } from '@platform/domain/repository'
 import type {
   AttemptResult,
   ChallengeState,
@@ -10,7 +10,7 @@ import type {
   Profile,
   UserSettings,
   UserStats,
-} from './types'
+} from '@platform/domain/types'
 
 /** Copia profunda para que las pantallas no muten los datos de ejemplo. */
 const clone = <T,>(v: T): T => structuredClone(v)

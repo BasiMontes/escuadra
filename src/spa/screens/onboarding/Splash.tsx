@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
-import { useNavigate } from '../../router'
-import { Logo } from '../../components/Logo'
+import { useNavigate } from '@platform/navigation/router'
+import { Logo } from '@platform/design/Logo'
 import styles from './Onboarding.module.css'
 
 /** Pantalla de carga. Pasa sola al registro a los 1,5 s, o al tocarla. */

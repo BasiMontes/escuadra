@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { Button } from './Button'
+import { Button } from '@platform/design/Button'
 import styles from './ConfirmDialog.module.css'
 
 type Props = {

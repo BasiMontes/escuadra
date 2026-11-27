@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react'
-import { BackButton } from '../../components/BackButton'
-import { Card } from '../../components/Card'
-import { ProgressBar } from '../../components/Controls'
-import { cx } from '../../components/cx'
-import { AppShell } from '../../layouts/AppShell'
+import { BackButton } from '@platform/design/BackButton'
+import { Card } from '@platform/design/Card'
+import { ProgressBar } from '@platform/design/Controls'
+import { cx } from '@platform/design/cx'
+import { AppShell } from '@platform/layouts/AppShell'
 import styles from './CrearLayout.module.css'
 
 const TOTAL_STEPS = 4

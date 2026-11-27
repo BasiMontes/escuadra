@@ -34,6 +34,12 @@ export default antfu(
       // Temporary: code carried over from the Vite app, linted by Oxlint and type-checked meanwhile.
       // Removed with the layer reorganisation (tasks/plan.md, task 15).
       'src/spa/**',
+      'src/platform/data/**',
+      'src/platform/design/**',
+      'src/platform/domain/**',
+      'src/platform/layouts/**',
+      'src/platform/navigation/**',
+      'src/adapters/mock/**',
       'e2e/**',
       'playwright.config.ts',
     ],

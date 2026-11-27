@@ -1,9 +1,9 @@
 import { useEffect, useEffectEvent, useLayoutEffect, useRef, useState } from 'react'
-import { useNavigate } from '../../router'
-import { useRepository } from '../../data/hooks'
-import type { OpenAttempt } from '../../data/types'
-import { handOff } from '../../lib/entryState'
-import { CHALLENGE_SECONDS } from '../../lib/game'
+import { useNavigate } from '@platform/navigation/router'
+import { useRepository } from '@platform/data/hooks'
+import type { OpenAttempt } from '@platform/domain/types'
+import { handOff } from '@platform/navigation/entryState'
+import { CHALLENGE_SECONDS } from '@platform/domain/game'
 import type { ResultState } from './resultState'
 
 /** Pausa para que se vea la opción elegida antes de pasar al resultado */

@@ -1,8 +1,8 @@
 import { useRef, useState } from 'react'
-import { useNavigate } from '../../router'
+import { useNavigate } from '@platform/navigation/router'
 import { ConfirmDialog } from '../../components/ConfirmDialog'
-import { ErrorNotice } from '../../components/States'
-import { useRepository } from '../../data/hooks'
+import { ErrorNotice } from '@platform/design/States'
+import { useRepository } from '@platform/data/hooks'
 
 /** Pide confirmación, borra la cuenta y lleva al registro. */
 export function DeleteAccountDialog({ onClose }: { onClose: () => void }) {

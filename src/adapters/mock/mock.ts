@@ -11,7 +11,7 @@ import type {
   RankingRow,
   UserSettings,
   UserStats,
-} from './types'
+} from '@platform/domain/types'
 
 export const TODAY = '2026-03-03'
 

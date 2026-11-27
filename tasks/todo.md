@@ -59,11 +59,11 @@ Los hooks de git de la plantilla ya están activos en esta copia (`core.hooksPat
 - [x] 9. Adaptador de navegación
 - [x] 10. Rutas de Next
 - [x] 11. Retirar React Router
-- [ ] Punto de control C: PR del salto 2a
+- [x] Punto de control C: PR del salto 2a
 
 ## Salto 2b: capas
-- [ ] 12. Mapa de capas
-- [ ] 13. Mover lo compartido
+- [x] 12. Mapa de capas: [`mapa-capas.md`](mapa-capas.md), aprobado el 2026-11-27
+- [x] 13. Mover lo compartido
 - [ ] 14. Mover las pantallas
 - [ ] 15. Formato y comprobaciones completas
 - [ ] Punto de control D: migración terminada

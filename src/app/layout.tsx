@@ -7,7 +7,7 @@ import '@fontsource/public-sans/400.css';
 import '@fontsource/public-sans/500.css';
 import '@fontsource/public-sans/600.css';
 import '@fontsource/public-sans/700.css';
-import '../spa/styles/global.css';
+import '@platform/design/styles/global.css';
 
 export const metadata: Metadata = {
   title: 'Escuadra',

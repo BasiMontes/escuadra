@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { Award, Lock, Medal, Shield, Star, Trophy } from 'lucide-react'
-import type { Achievement } from '../../data/types'
+import type { Achievement } from '@platform/domain/types'
 
 export const ACHIEVEMENT_ICONS: Record<Achievement['icon'], ReactNode> = {
   trophy: <Trophy />,
