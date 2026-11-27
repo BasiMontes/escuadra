@@ -79,6 +79,16 @@
       ]
     },
     {
+      "name": "perfil",
+      "door": "src/features/perfil/index.ts",
+      "exports": [
+        "EditarPerfil",
+        "Logros",
+        "MisRetos",
+        "Perfil"
+      ]
+    },
+    {
       "name": "retos",
       "door": "src/features/retos/index.ts",
       "exports": [

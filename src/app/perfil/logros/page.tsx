@@ -1,3 +1,3 @@
 'use client';
 
-export { Logros as default } from '@/spa/screens/perfil/Logros';
+export { Logros as default } from '@features/perfil';
