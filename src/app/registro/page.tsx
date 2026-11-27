@@ -1,3 +1,3 @@
 'use client';
 
-export { Registro as default } from '@/spa/screens/onboarding/Auth';
+export { Registro as default } from '@features/onboarding';

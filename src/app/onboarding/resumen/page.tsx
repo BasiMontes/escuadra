@@ -1,3 +1,3 @@
 'use client';
 
-export { Resumen as default } from '@/spa/screens/onboarding/Steps';
+export { Resumen as default } from '@features/onboarding';
