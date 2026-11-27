@@ -1,3 +1,3 @@
 'use client';
 
-export { PasoPublicado as default } from '@/spa/screens/crear/PasoPublicado';
+export { PasoPublicado as default } from '@features/crear';

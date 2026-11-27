@@ -1,3 +1,3 @@
 'use client';
 
-export { PasoPistas as default } from '@/spa/screens/crear/PasoPistas';
+export { PasoPistas as default } from '@features/crear';
