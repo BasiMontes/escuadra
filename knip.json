@@ -17,6 +17,7 @@
     "src/types/supabase.ts": ["exports", "types"],
     "src/features/auth/**": ["exports"],
     "src/spa/**": ["exports"],
+    "src/features/juego/**": ["exports"],
     "src/features/onboarding/**": ["exports"],
     "src/platform/data/**": ["exports"],
     "src/platform/design/**": ["exports"],

@@ -1,3 +1,3 @@
 'use client';
 
-export { RetoResultado as default } from '@/spa/screens/juego/RetoResultado';
+export { RetoResultado as default } from '@features/juego';
