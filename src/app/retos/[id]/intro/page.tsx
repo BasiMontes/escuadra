@@ -1,3 +1,3 @@
 'use client';
 
-export { RetoIntro as default } from '@/spa/screens/juego/RetoIntro';
+export { RetoIntro as default } from '@features/juego';
