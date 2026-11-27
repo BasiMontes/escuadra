@@ -31,6 +31,13 @@
       ]
     },
     {
+      "name": "catalogo",
+      "door": "src/features/catalogo/index.ts",
+      "exports": [
+        "Componentes"
+      ]
+    },
+    {
       "name": "consent",
       "door": "src/features/consent/index.ts",
       "exports": [
