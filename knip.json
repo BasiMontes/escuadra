@@ -17,6 +17,7 @@
     "src/types/supabase.ts": ["exports", "types"],
     "src/features/auth/**": ["exports"],
     "src/spa/**": ["exports"],
+    "src/features/inicio/**": ["exports"],
     "src/features/landing/**": ["exports"],
     "src/features/ajustes/**": ["exports"],
     "src/features/ranking/**": ["exports"],

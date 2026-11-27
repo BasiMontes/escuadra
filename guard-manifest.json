@@ -67,6 +67,13 @@
       ]
     },
     {
+      "name": "inicio",
+      "door": "src/features/inicio/index.ts",
+      "exports": [
+        "Home"
+      ]
+    },
+    {
       "name": "juego",
       "door": "src/features/juego/index.ts",
       "exports": [
