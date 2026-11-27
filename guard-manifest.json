@@ -66,6 +66,15 @@
         "Resumen",
         "Splash"
       ]
+    },
+    {
+      "name": "retos",
+      "door": "src/features/retos/index.ts",
+      "exports": [
+        "EnCurso",
+        "RetoDetalle",
+        "RetosDelDia"
+      ]
     }
   ],
   "warnings": []
