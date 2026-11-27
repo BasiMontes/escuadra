@@ -1,3 +1,3 @@
 'use client';
 
-export { Privacidad as default } from '@/spa/screens/ajustes/Privacidad';
+export { Privacidad as default } from '@features/ajustes';

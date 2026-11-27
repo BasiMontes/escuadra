@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react'
 import { useNavigate } from '@platform/navigation/router'
-import { ConfirmDialog } from '../../components/ConfirmDialog'
+import { ConfirmDialog } from './ConfirmDialog'
 import { ErrorNotice } from '@platform/design/States'
 import { useRepository } from '@platform/data/hooks'
 

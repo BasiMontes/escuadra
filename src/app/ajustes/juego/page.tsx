@@ -1,3 +1,3 @@
 'use client';
 
-export { Preferencias as default } from '@/spa/screens/ajustes/Preferencias';
+export { Preferencias as default } from '@features/ajustes';

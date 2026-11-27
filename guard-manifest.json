@@ -2,6 +2,18 @@
   "version": "1.0",
   "features": [
     {
+      "name": "ajustes",
+      "door": "src/features/ajustes/index.ts",
+      "exports": [
+        "Ajustes",
+        "Contrasena",
+        "Notificaciones",
+        "Preferencias",
+        "Privacidad",
+        "Soporte"
+      ]
+    },
+    {
       "name": "auth",
       "door": "src/features/auth/index.ts",
       "exports": [

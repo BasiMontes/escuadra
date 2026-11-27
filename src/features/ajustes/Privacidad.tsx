@@ -8,7 +8,7 @@ import { useLoad, useRepository } from '@platform/data/hooks'
 import type { Profile } from '@platform/domain/types'
 import { AppShell } from '@platform/layouts/AppShell'
 import { formatNumber } from '@platform/domain/game'
-import { buildTextPdf } from '../../lib/pdf'
+import { buildTextPdf } from './pdf'
 import { DeleteAccountDialog } from './DeleteAccountDialog'
 import styles from './Privacidad.module.css'
 
