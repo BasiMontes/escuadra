@@ -1,3 +1,3 @@
 'use client';
 
-export { Home as default } from '@/spa/screens/Home';
+export { Home as default } from '@features/inicio';

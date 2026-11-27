@@ -152,6 +152,7 @@ guard-manifest.json
 
 # Código de Escuadra pendiente de reordenar (se retira en el salto 2b)
 src/spa/
+src/features/inicio/
 src/features/landing/
 src/features/ajustes/
 src/features/ranking/
