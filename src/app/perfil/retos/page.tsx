@@ -1,3 +1,3 @@
 'use client';
 
-export { MisRetos as default } from '@/spa/screens/perfil/MisRetos';
+export { MisRetos as default } from '@features/perfil';

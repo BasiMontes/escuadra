@@ -1,3 +1,3 @@
 'use client';
 
-export { EditarPerfil as default } from '@/spa/screens/perfil/EditarPerfil';
+export { EditarPerfil as default } from '@features/perfil';
