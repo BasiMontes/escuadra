@@ -89,6 +89,13 @@
       ]
     },
     {
+      "name": "ranking",
+      "door": "src/features/ranking/index.ts",
+      "exports": [
+        "Ranking"
+      ]
+    },
+    {
       "name": "retos",
       "door": "src/features/retos/index.ts",
       "exports": [

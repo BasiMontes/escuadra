@@ -34,6 +34,7 @@ export default antfu(
       // Temporary: code carried over from the Vite app, linted by Oxlint and type-checked meanwhile.
       // Removed with the layer reorganisation (tasks/plan.md, task 15).
       'src/spa/**',
+      'src/features/ranking/**',
       'src/features/perfil/**',
       'src/features/crear/**',
       'src/features/retos/**',
