@@ -76,6 +76,14 @@
       ]
     },
     {
+      "name": "landing",
+      "door": "src/features/landing/index.ts",
+      "exports": [
+        "Bienvenida",
+        "Legal"
+      ]
+    },
+    {
       "name": "onboarding",
       "door": "src/features/onboarding/index.ts",
       "exports": [

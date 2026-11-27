@@ -1,3 +1,3 @@
 'use client';
 
-export { Bienvenida as default } from '@/spa/screens/landing/Bienvenida';
+export { Bienvenida as default } from '@features/landing';

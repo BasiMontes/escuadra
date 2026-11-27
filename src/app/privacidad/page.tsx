@@ -1,6 +1,6 @@
 'use client';
 
-import { Legal } from '@/spa/screens/landing/Legal';
+import { Legal } from '@features/landing';
 
 export default function Page() {
   return <Legal title="Privacidad" />;
