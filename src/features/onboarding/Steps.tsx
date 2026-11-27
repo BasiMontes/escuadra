@@ -7,7 +7,7 @@ import { CompetitionPicker, DifficultyPicker, HintsPicker } from '@platform/desi
 import { Logo } from '@platform/design/Logo'
 import { useLoad, useRepository } from '@platform/data/hooks'
 import { DIFFICULTY_LABEL } from '@platform/domain/labels'
-import { OnboardingShell, StickyAction } from '../../layouts/OnboardingShell'
+import { OnboardingShell, StickyAction } from './OnboardingShell'
 import { useOnboarding } from './onboardingState'
 import styles from './Onboarding.module.css'
 

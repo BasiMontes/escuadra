@@ -1,3 +1,3 @@
 'use client';
 
-export { Entrar as default } from '@/spa/screens/onboarding/Auth';
+export { Entrar as default } from '@features/onboarding';

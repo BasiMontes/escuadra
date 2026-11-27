@@ -1,3 +1,3 @@
 'use client';
 
-export { NuevaContrasena as default } from '@/spa/screens/onboarding/Auth';
+export { NuevaContrasena as default } from '@features/onboarding';

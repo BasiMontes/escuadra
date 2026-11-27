@@ -1,3 +1,3 @@
 'use client';
 
-export { Configuracion as default } from '@/spa/screens/onboarding/Steps';
+export { Configuracion as default } from '@features/onboarding';

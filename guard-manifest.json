@@ -42,6 +42,21 @@
       "exports": [
         "handleHealthCheck"
       ]
+    },
+    {
+      "name": "onboarding",
+      "door": "src/features/onboarding/index.ts",
+      "exports": [
+        "Competiciones",
+        "Configuracion",
+        "Entrar",
+        "NuevaContrasena",
+        "OnboardingProvider",
+        "Recuperar",
+        "Registro",
+        "Resumen",
+        "Splash"
+      ]
     }
   ],
   "warnings": []

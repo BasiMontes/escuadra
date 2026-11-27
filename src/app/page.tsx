@@ -1,3 +1,3 @@
 'use client';
 
-export { Splash as default } from '@/spa/screens/onboarding/Splash';
+export { Splash as default } from '@features/onboarding';
