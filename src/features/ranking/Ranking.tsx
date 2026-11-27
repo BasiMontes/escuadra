@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Trophy } from 'lucide-react'
 import { Link, useSearchParams } from '@platform/navigation/router'
-import { Avatar } from '../../components/Avatar'
+import { Avatar } from './Avatar'
 import { Card } from '@platform/design/Card'
 import { EmptyCard, ErrorNotice, Skeleton } from '@platform/design/States'
 import { Tag } from '@platform/design/Tag'
