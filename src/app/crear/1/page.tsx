@@ -1,3 +1,3 @@
 'use client';
 
-export { PasoInformacion as default } from '@/spa/screens/crear/PasoInformacion';
+export { PasoInformacion as default } from '@features/crear';

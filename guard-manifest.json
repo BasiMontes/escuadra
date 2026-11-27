@@ -30,6 +30,17 @@
       ]
     },
     {
+      "name": "crear",
+      "door": "src/features/crear/index.ts",
+      "exports": [
+        "CrearProvider",
+        "PasoInformacion",
+        "PasoNivel",
+        "PasoPistas",
+        "PasoPublicado"
+      ]
+    },
+    {
       "name": "datos",
       "door": "src/features/datos/index.ts",
       "exports": [

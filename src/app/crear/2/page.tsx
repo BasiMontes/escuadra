@@ -1,3 +1,3 @@
 'use client';
 
-export { PasoNivel as default } from '@/spa/screens/crear/PasoNivel';
+export { PasoNivel as default } from '@features/crear';
