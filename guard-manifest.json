@@ -30,6 +30,13 @@
       ]
     },
     {
+      "name": "datos",
+      "door": "src/features/datos/index.ts",
+      "exports": [
+        "DataProvider"
+      ]
+    },
+    {
       "name": "health",
       "door": "src/features/health/index.ts",
       "exports": [

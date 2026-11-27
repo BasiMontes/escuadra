@@ -1,5 +1,5 @@
-import type { Competition, Difficulty, UserSettings } from '../data/types'
-import { DIFFICULTY_LABEL } from '../lib/labels'
+import type { Competition, Difficulty, UserSettings } from '@platform/domain/types'
+import { DIFFICULTY_LABEL } from '@platform/domain/labels'
 import { CheckSquare } from './Controls'
 import { cx } from './cx'
 import styles from './GamePickers.module.css'

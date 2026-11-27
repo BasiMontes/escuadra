@@ -2,7 +2,7 @@
  * Reglas de juego de Escuadra (ver el documento de análisis, sección "Reglas de juego").
  * La versión de servidor (función `submit_attempt` en Supabase) debe dar los mismos resultados.
  */
-import type { Challenge, Difficulty } from '../data/types'
+import type { Challenge, Difficulty } from './types'
 
 export const CHALLENGE_SECONDS = 20
 export const HINT_PENALTY = 30

@@ -1,4 +1,4 @@
-import { CHALLENGE_SECONDS, DIFFICULTY_MULTIPLIER, HINT_PENALTY, formatNumber } from '../../lib/game'
+import { CHALLENGE_SECONDS, DIFFICULTY_MULTIPLIER, HINT_PENALTY, formatNumber } from '@platform/domain/game'
 
 const { facil, medio, dificil } = DIFFICULTY_MULTIPLIER
 

@@ -216,7 +216,8 @@ incompleta: la primera revisión útil es el punto de control A.
 
 - **Hace:** componentes, layouts, estilos, `lib` y datos a sus capas.
 - **Aceptación:** [ ] Tipos, unitarios, flujos y capturas en verde.
-- **Depende de:** 12. **Nota:** no usar `platform/ui`, que la plantilla excluye de ESLint.
+- **Depende de:** 12. **Nota:** no usar `platform/ui`, que la plantilla excluye de ESLint. Las rutas
+  nuevas entran como excepciones temporales en ESLint, Prettier y `knip`; se retiran en la tarea 15.
 
 ### Tarea 14: mover las pantallas
 
@@ -225,7 +226,7 @@ incompleta: la primera revisión útil es el punto de control A.
 - **Aceptación:**
   - [ ] Tras cada commit, tipos y el spec del bloque en verde.
   - [ ] `src/spa/` desaparece.
-  - [ ] Ningún archivo de `features` pasa de 400 líneas.
+  - [ ] Ningún archivo de `features` pasa de 400 líneas: `Auth.tsx` se parte en una pantalla por archivo.
 - **Depende de:** 13.
 
 ### Tarea 15: formato y comprobaciones completas

@@ -8,12 +8,7 @@
     ".pi/extensions/agentic-dev.js",
     "public/sw.js"
   ],
-  "ignore": [
-    ".agents/**",
-    "modules/**",
-    "src/features/consent/**",
-    "src/spa/data/supabaseClient.ts"
-  ],
+  "ignore": [".agents/**", "modules/**", "src/features/consent/**"],
   "ignoreIssues": {
     "cli/**": ["files", "exports", "types"],
     "scripts/**": ["files", "exports", "types"],
@@ -21,7 +16,13 @@
     "src/platform/ui/**": ["exports", "types"],
     "src/types/supabase.ts": ["exports", "types"],
     "src/features/auth/**": ["exports"],
-    "src/spa/**": ["exports"]
+    "src/spa/**": ["exports"],
+    "src/platform/data/**": ["exports"],
+    "src/platform/design/**": ["exports"],
+    "src/platform/domain/**": ["exports"],
+    "src/platform/layouts/**": ["exports"],
+    "src/platform/navigation/**": ["exports"],
+    "src/adapters/mock/**": ["exports"]
   },
   "rules": {
     "types": "off",

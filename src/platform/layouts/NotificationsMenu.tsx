@@ -1,8 +1,8 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import { Bell, Trophy, CalendarClock } from 'lucide-react'
-import { Link, useLocation } from '../router'
-import { useRepository } from '../data/hooks'
-import type { NotificationItem } from '../data/types'
+import { Link, useLocation } from '@platform/navigation/router'
+import { useRepository } from '@platform/data/hooks'
+import type { NotificationItem } from '@platform/domain/types'
 import styles from './NotificationsMenu.module.css'
 
 type State = { items: NotificationItem[] } | 'cargando' | 'error'

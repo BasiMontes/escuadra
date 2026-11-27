@@ -1,5 +1,5 @@
-import { EmptyCard } from '../components/States'
-import { AppShell } from '../layouts/AppShell'
+import { EmptyCard } from '@platform/design/States'
+import { AppShell } from './AppShell'
 
 export function NoEncontrada() {
   return (

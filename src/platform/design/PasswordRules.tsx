@@ -1,5 +1,5 @@
 import { Circle, CircleCheck } from 'lucide-react'
-import { PASSWORD_RULES } from '../lib/validation'
+import { PASSWORD_RULES } from '@platform/domain/validation'
 import { cx } from './cx'
 import styles from './PasswordRules.module.css'
 

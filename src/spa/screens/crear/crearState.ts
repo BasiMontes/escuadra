@@ -1,6 +1,6 @@
 import { createContext, useContext } from 'react'
-import type { Difficulty, NewChallengeDraft } from '../../data/types'
-import { validateBasePoints, validateChallengeQuestion, validateChallengeTitle } from '../../lib/validation'
+import type { Difficulty, NewChallengeDraft } from '@platform/domain/types'
+import { validateBasePoints, validateChallengeQuestion, validateChallengeTitle } from '@platform/domain/validation'
 
 export type HintDraft = { key: number; text: string }
 

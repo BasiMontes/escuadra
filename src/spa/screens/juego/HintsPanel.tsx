@@ -1,6 +1,6 @@
 import { Lightbulb, Lock, LockOpen } from 'lucide-react'
-import { Card } from '../../components/Card'
-import { HINT_PENALTY } from '../../lib/game'
+import { Card } from '@platform/design/Card'
+import { HINT_PENALTY } from '@platform/domain/game'
 import styles from './HintsPanel.module.css'
 
 const ORDINALS = ['Primera', 'Segunda', 'Tercera']

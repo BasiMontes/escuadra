@@ -1,11 +1,11 @@
 import { useState } from 'react'
 import { ArrowRight, Bell, Flame, Lock, Trophy } from 'lucide-react'
-import { Button } from '../components/Button'
-import { Card } from '../components/Card'
-import { CheckSquare, IconBox, ProgressBar, RadioDot, StepBar, Toggle } from '../components/Controls'
-import { SelectField, TextArea, TextField } from '../components/Field'
-import { Logo } from '../components/Logo'
-import { DifficultyTag, Tag } from '../components/Tag'
+import { Button } from '@platform/design/Button'
+import { Card } from '@platform/design/Card'
+import { CheckSquare, IconBox, ProgressBar, RadioDot, StepBar, Toggle } from '@platform/design/Controls'
+import { SelectField, TextArea, TextField } from '@platform/design/Field'
+import { Logo } from '@platform/design/Logo'
+import { DifficultyTag, Tag } from '@platform/design/Tag'
 import styles from './Componentes.module.css'
 
 /** Catálogo visual de componentes. Ruta: /componentes (solo desarrollo). */

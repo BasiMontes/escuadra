@@ -6,7 +6,7 @@ compatibility: [claude-code, codex, opencode, pi]
 compact_rules: |
   - Interface text, commits and chat replies are in Spanish from Spain. The reference design is the Figma file and the screens are replicated as they are.
   - Screens use only `useRepository()` / `useLoad()`; they never import mock data or Supabase directly.
-  - Colors, borders and shadows come from `src/spa/styles/tokens.css`. Everything interactive has a `data-testid` shaped `pantalla-elemento`.
+  - Colors, borders and shadows come from `src/platform/design/styles/tokens.css`. Everything interactive has a `data-testid` shaped `pantalla-elemento`.
   - Only official challenges count for the ranking and the streak.
   - Screenshots are compared with zero tolerance. Never regenerate them to make a change pass without comparing with the design first.
 metadata:
@@ -38,7 +38,7 @@ Diseño:
 - 2026-11-26 · Todo en español, con las erratas del diseño corregidas: "Tu posición", "Fácil",
   "Competiciones internacionales", "Luka Modrić", "LaLiga".
 - 2026-11-26 · Dificultad solo Fácil, Medio y Difícil ("PRO" es Difícil, "MEDIA" es Medio).
-- 2026-11-26 · Números en formato español con `formatNumber` (`src/spa/lib/game.ts`): 1.248.
+- 2026-11-26 · Números en formato español con `formatNumber` (`src/platform/domain/game.ts`): 1.248.
 - 2026-11-26 · Un usuario de ejemplo, BasiMontes. El registro pide también email.
 - 2026-11-26 · Competiciones con selección múltiple. Un reto es una pregunta ("Siguiente reto").
 - 2026-11-26 · Retos oficiales con 4 opciones; retos de usuario con respuesta libre y moderación
@@ -49,7 +49,7 @@ Diseño:
 
 Juego:
 
-- 2026-11-26 · Las reglas viven en `src/spa/lib/game.ts`, con tests: puntos = max(0,
+- 2026-11-26 · Las reglas viven en `src/platform/domain/game.ts`, con tests: puntos = max(0,
   round(base × m × (20 − t)/20) − 30 × pistas), con m = 1, 1,5 o 2; racha; respuestas libres
   normalizadas; el ranking se reinicia el lunes a las 00:00 de Madrid.
 - 2026-11-26 · Solo los retos oficiales cuentan para el ranking y la racha (`countsForRanking`). Los de

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
-import type { Difficulty } from '../data/types'
-import { DIFFICULTY_LABEL } from '../lib/labels'
+import type { Difficulty } from '@platform/domain/types'
+import { DIFFICULTY_LABEL } from '@platform/domain/labels'
 import { cx } from './cx'
 import styles from './Tag.module.css'
 

@@ -1,9 +1,9 @@
 import type { ReactNode } from 'react'
-import { useNavigate } from '../router'
+import { useNavigate } from '@platform/navigation/router'
 import { ArrowLeft } from 'lucide-react'
-import { Logo } from '../components/Logo'
-import { StepBar } from '../components/Controls'
-import { cx } from '../components/cx'
+import { Logo } from '@platform/design/Logo'
+import { StepBar } from '@platform/design/Controls'
+import { cx } from '@platform/design/cx'
 import styles from './OnboardingShell.module.css'
 
 type Props = {
