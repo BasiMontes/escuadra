@@ -1,23 +1,23 @@
-import type { ReactNode } from 'react'
-import { Link, NavLink, useLocation, useNavigate } from '@platform/navigation/router'
-import { BarChart3, Flame, House, Lightbulb, Plus, Trophy, User } from 'lucide-react'
-import { BackButton } from '@platform/design/BackButton'
-import { Logo } from '@platform/design/Logo'
-import { cx } from '@platform/design/cx'
-import { useLoad } from '@platform/data/hooks'
-import { NotificationsMenu } from './NotificationsMenu'
-import styles from './AppShell.module.css'
+import type { ReactNode } from 'react';
+import { Link, NavLink, useLocation, useNavigate } from '@platform/navigation/router';
+import { BarChart3, Flame, House, Lightbulb, Plus, Trophy, User } from 'lucide-react';
+import { BackButton } from '@platform/design/BackButton';
+import { Logo } from '@platform/design/Logo';
+import { cx } from '@platform/design/cx';
+import { useLoad } from '@platform/data/hooks';
+import { NotificationsMenu } from './NotificationsMenu';
+import styles from './AppShell.module.css';
 
-export type Tab = 'inicio' | 'retos' | 'ranking' | 'perfil'
+export type Tab = 'inicio' | 'retos' | 'ranking' | 'perfil';
 
-const TABS: Array<{ id: Tab; label: string; to: string; icon: ReactNode }> = [
+const TABS: Array<{ id: Tab, label: string, to: string, icon: ReactNode }> = [
   { id: 'inicio', label: 'Inicio', to: '/inicio', icon: <House /> },
   { id: 'retos', label: 'Retos', to: '/retos', icon: <Trophy /> },
   { id: 'ranking', label: 'Ranking', to: '/ranking', icon: <BarChart3 /> },
   { id: 'perfil', label: 'Perfil', to: '/perfil', icon: <User /> },
-]
+];
 
-type Props = {
+interface Props {
   /** Pestaña marcada como activa */
   tab: Tab | null
   /** Título de la cabecera en desktop */
@@ -35,10 +35,10 @@ type Props = {
 
 /** Estructura común de las pantallas con sesión iniciada. */
 export function AppShell({ tab, title, parent, mobileBg = 'yellow', narrow = false, hintsLeft, children }: Props) {
-  const navigate = useNavigate()
-  const { key } = useLocation()
-  const back = () => (key === 'default' ? navigate(parent!, { replace: true }) : navigate(-1))
-  const { data: stats } = useLoad((r) => r.getStats())
+  const navigate = useNavigate();
+  const { key } = useLocation();
+  const back = () => (key === 'default' ? navigate(parent!, { replace: true }) : navigate(-1));
+  const { data: stats } = useLoad(async r => r.getStats());
   return (
     <div className={styles.shell}>
       <aside className={styles.sidebar} aria-label="Navegación principal">
@@ -47,7 +47,7 @@ export function AppShell({ tab, title, parent, mobileBg = 'yellow', narrow = fal
           <span>Escuadra</span>
         </Link>
         <nav className={styles.sideNav}>
-          {TABS.map((t) => (
+          {TABS.map(t => (
             <NavLink
               key={t.id}
               to={t.to}
@@ -107,22 +107,22 @@ export function AppShell({ tab, title, parent, mobileBg = 'yellow', narrow = fal
 
         {/* Barra inferior móvil */}
         <nav className={styles.bottomNav} aria-label="Navegación principal">
-          {TABS.slice(0, 2).map((t) => (
+          {TABS.slice(0, 2).map(t => (
             <BottomItem key={t.id} {...t} active={tab === t.id} />
           ))}
           <Link to="/crear/1" className={styles.plus} aria-label="Crear reto" data-testid="nav-crear-reto">
             <Plus />
           </Link>
-          {TABS.slice(2).map((t) => (
+          {TABS.slice(2).map(t => (
             <BottomItem key={t.id} {...t} active={tab === t.id} />
           ))}
         </nav>
       </div>
     </div>
-  )
+  );
 }
 
-function BottomItem({ id, label, to, icon, active }: { id: Tab; label: string; to: string; icon: ReactNode; active: boolean }) {
+function BottomItem({ id, label, to, icon, active }: { id: Tab, label: string, to: string, icon: ReactNode, active: boolean }) {
   return (
     <Link
       to={to}
@@ -133,5 +133,5 @@ function BottomItem({ id, label, to, icon, active }: { id: Tab; label: string; t
       {icon}
       <span>{label}</span>
     </Link>
-  )
+  );
 }

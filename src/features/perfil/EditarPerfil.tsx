@@ -1,18 +1,19 @@
-import { useRef, useState, type ChangeEvent, type FormEvent } from 'react'
-import { Camera } from 'lucide-react'
-import { useNavigate } from '@platform/navigation/router'
-import { Button } from '@platform/design/Button'
-import { TextArea, TextField } from '@platform/design/Field'
-import { ErrorNotice, Skeleton } from '@platform/design/States'
-import { useLoad, useRepository } from '@platform/data/hooks'
-import type { Profile } from '@platform/domain/types'
-import { AppShell } from '@platform/layouts/AppShell'
-import { handOff } from '@platform/navigation/entryState'
-import { BIO_MAX, validateAvatar, validateBio, validateEmail, validateUsername } from '@platform/domain/validation'
-import styles from './EditarPerfil.module.css'
+import { useRef, useState } from 'react';
+import type { ChangeEvent, FormEvent } from 'react';
+import { Camera } from 'lucide-react';
+import { useNavigate } from '@platform/navigation/router';
+import { Button } from '@platform/design/Button';
+import { TextArea, TextField } from '@platform/design/Field';
+import { ErrorNotice, Skeleton } from '@platform/design/States';
+import { useLoad, useRepository } from '@platform/data/hooks';
+import type { Profile } from '@platform/domain/types';
+import { AppShell } from '@platform/layouts/AppShell';
+import { handOff } from '@platform/navigation/entryState';
+import { BIO_MAX, validateAvatar, validateBio, validateEmail, validateUsername } from '@platform/domain/validation';
+import styles from './EditarPerfil.module.css';
 
 export function EditarPerfil() {
-  const { data, error, loading, reload } = useLoad((r) => r.getMe())
+  const { data, error, loading, reload } = useLoad(async r => r.getMe());
 
   return (
     <AppShell tab="perfil" title="Editar perfil" parent="/perfil">
@@ -20,76 +21,77 @@ export function EditarPerfil() {
       {loading && <Skeleton height={480} />}
       {data && <Formulario profile={data} />}
     </AppShell>
-  )
+  );
 }
 
-type Errors = { username?: string; email?: string; bio?: string; avatar?: string }
+interface Errors { username?: string, email?: string, bio?: string, avatar?: string }
 
 function Formulario({ profile }: { profile: Profile }) {
-  const repo = useRepository()
-  const navigate = useNavigate()
-  const fileInput = useRef<HTMLInputElement>(null)
-  const sending = useRef(false)
+  const repo = useRepository();
+  const navigate = useNavigate();
+  const fileInput = useRef<HTMLInputElement>(null);
+  const sending = useRef(false);
   const [values, setValues] = useState({
     username: profile.username,
     email: profile.email,
     bio: profile.bio,
     avatarUrl: profile.avatarUrl,
-  })
-  const [errors, setErrors] = useState<Errors>({})
-  const [formError, setFormError] = useState<string | null>(null)
-  const [saving, setSaving] = useState(false)
+  });
+  const [errors, setErrors] = useState<Errors>({});
+  const [formError, setFormError] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
 
   const set = (key: 'username' | 'email' | 'bio') => (e: { target: { value: string } }) => {
-    setValues((v) => ({ ...v, [key]: e.target.value }))
-    setErrors((x) => ({ ...x, [key]: undefined }))
-    setFormError(null)
-  }
+    setValues(v => ({ ...v, [key]: e.target.value }));
+    setErrors(x => ({ ...x, [key]: undefined }));
+    setFormError(null);
+  };
 
   function pickPhoto(e: ChangeEvent<HTMLInputElement>) {
-    const file = e.target.files?.[0]
+    const file = e.target.files?.[0];
     // Permite volver a elegir el mismo archivo
-    e.target.value = ''
-    if (!file) return
-    const problem = validateAvatar(file)
-    setErrors((x) => ({ ...x, avatar: problem ?? undefined }))
-    if (problem) return
-    const reader = new FileReader()
-    reader.onload = () => setValues((v) => ({ ...v, avatarUrl: String(reader.result) }))
-    reader.onerror = () => setErrors((x) => ({ ...x, avatar: 'No se ha podido leer la foto.' }))
-    reader.readAsDataURL(file)
+    e.target.value = '';
+    if (!file) { return; }
+    const problem = validateAvatar(file);
+    setErrors(x => ({ ...x, avatar: problem ?? undefined }));
+    if (problem) { return; }
+    const reader = new FileReader();
+    reader.onload = () => setValues(v => ({ ...v, avatarUrl: String(reader.result) }));
+    reader.onerror = () => setErrors(x => ({ ...x, avatar: 'No se ha podido leer la foto.' }));
+    reader.readAsDataURL(file);
   }
 
   async function onSubmit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault()
-    if (sending.current) return
-    const form = e.currentTarget
+    e.preventDefault();
+    if (sending.current) { return; }
+    const form = e.currentTarget;
     const next: Errors = {
       username: validateUsername(values.username) ?? undefined,
       email: validateEmail(values.email) ?? undefined,
       bio: validateBio(values.bio) ?? undefined,
-    }
-    setErrors(next)
+    };
+    setErrors(next);
     if (Object.values(next).some(Boolean)) {
-      requestAnimationFrame(() => form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus())
-      return
+      requestAnimationFrame(() => form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus());
+      return;
     }
-    sending.current = true
-    setSaving(true)
-    setFormError(null)
+    sending.current = true;
+    setSaving(true);
+    setFormError(null);
     try {
       await repo.updateMe({
         username: values.username.trim(),
         email: values.email.trim(),
         bio: values.bio.trim(),
         avatarUrl: values.avatarUrl,
-      })
-      handOff('perfil-guardado', true)
-      navigate('/perfil')
-    } catch (err) {
-      setFormError((err as Error).message)
-      setSaving(false)
-      sending.current = false
+      });
+      handOff('perfil-guardado', true);
+      navigate('/perfil');
+    }
+    catch (err) {
+      setFormError((err as Error).message);
+      setSaving(false);
+      sending.current = false;
     }
   }
 
@@ -169,5 +171,5 @@ function Formulario({ profile }: { profile: Profile }) {
         </div>
       </div>
     </form>
-  )
+  );
 }

@@ -1,38 +1,39 @@
-import { useState, type FormEvent, type ReactNode } from 'react'
-import { Flame, Laugh, Smile } from 'lucide-react'
-import { Navigate, useNavigate } from '@platform/navigation/router'
-import { Button } from '@platform/design/Button'
-import { Card } from '@platform/design/Card'
-import { RadioDot } from '@platform/design/Controls'
-import { cx } from '@platform/design/cx'
-import type { Difficulty } from '@platform/domain/types'
-import { DIFFICULTY_LABEL } from '@platform/domain/labels'
-import { CHALLENGE_LIMITS, validateBasePoints } from '@platform/domain/validation'
-import { CrearLayout } from './CrearLayout'
-import { isStep1Done, useCrear } from './crearState'
-import { focusFirstError } from './focusFirstError'
-import styles from './PasoNivel.module.css'
+import { useState } from 'react';
+import type { FormEvent, ReactNode } from 'react';
+import { Flame, Laugh, Smile } from 'lucide-react';
+import { Navigate, useNavigate } from '@platform/navigation/router';
+import { Button } from '@platform/design/Button';
+import { Card } from '@platform/design/Card';
+import { RadioDot } from '@platform/design/Controls';
+import { cx } from '@platform/design/cx';
+import type { Difficulty } from '@platform/domain/types';
+import { DIFFICULTY_LABEL } from '@platform/domain/labels';
+import { CHALLENGE_LIMITS, validateBasePoints } from '@platform/domain/validation';
+import { CrearLayout } from './CrearLayout';
+import { isStep1Done, useCrear } from './crearState';
+import { focusFirstError } from './focusFirstError';
+import styles from './PasoNivel.module.css';
 
-const LEVELS: Array<{ id: Difficulty; icon: ReactNode }> = [
+const LEVELS: Array<{ id: Difficulty, icon: ReactNode }> = [
   { id: 'facil', icon: <Laugh /> },
   { id: 'medio', icon: <Smile /> },
   { id: 'dificil', icon: <Flame /> },
-]
+];
 
 /** Paso 2: dificultad y puntos base. */
 export function PasoNivel() {
-  const { draft, update } = useCrear()
-  const navigate = useNavigate()
-  const [error, setError] = useState<string | null>(null)
+  const { draft, update } = useCrear();
+  const navigate = useNavigate();
+  const [error, setError] = useState<string | null>(null);
 
-  if (!isStep1Done(draft)) return <Navigate to="/crear/1" replace />
+  if (!isStep1Done(draft)) { return <Navigate to="/crear/1" replace />; }
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault()
-    const problem = validateBasePoints(draft.basePoints)
-    setError(problem)
-    if (problem) return focusFirstError(e.currentTarget)
-    navigate('/crear/3')
+    e.preventDefault();
+    const problem = validateBasePoints(draft.basePoints);
+    setError(problem);
+    if (problem) { return focusFirstError(e.currentTarget); }
+    navigate('/crear/3');
   }
 
   return (
@@ -45,7 +46,7 @@ export function PasoNivel() {
       <form className={styles.form} onSubmit={onSubmit} noValidate>
         <fieldset className={styles.levels}>
           <legend>Selecciona nivel</legend>
-          {LEVELS.map((level) => (
+          {LEVELS.map(level => (
             <label key={level.id} className={cx(styles.level, styles[level.id])}>
               <input
                 type="radio"
@@ -77,8 +78,8 @@ export function PasoNivel() {
               step={10}
               value={draft.basePoints}
               onChange={(e) => {
-                update({ basePoints: e.target.value })
-                setError(null)
+                update({ basePoints: e.target.value });
+                setError(null);
               }}
               aria-invalid={error ? true : undefined}
               aria-describedby="crear-puntos-nota"
@@ -95,5 +96,5 @@ export function PasoNivel() {
         </Button>
       </form>
     </CrearLayout>
-  )
+  );
 }

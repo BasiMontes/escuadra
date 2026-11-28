@@ -1,14 +1,14 @@
-import type { Competition, Difficulty, UserSettings } from '@platform/domain/types'
-import { DIFFICULTY_LABEL } from '@platform/domain/labels'
-import { CheckSquare } from './Controls'
-import { cx } from './cx'
-import styles from './GamePickers.module.css'
+import type { Competition, Difficulty, UserSettings } from '@platform/domain/types';
+import { DIFFICULTY_LABEL } from '@platform/domain/labels';
+import { CheckSquare } from './Controls';
+import { cx } from './cx';
+import styles from './GamePickers.module.css';
 
 /* Elecciones de juego compartidas por el registro y por Preferencias.
    El tamaño lo ajusta cada pantalla con las variables de GamePickers.module.css. */
 
-const DIFFICULTIES: Difficulty[] = ['facil', 'medio', 'dificil']
-const HINTS = [1, 2, 3] as const
+const DIFFICULTIES: Difficulty[] = ['facil', 'medio', 'dificil'];
+const HINTS = [1, 2, 3] as const;
 
 /** Lista de competiciones con selección múltiple. */
 export function CompetitionPicker({
@@ -24,12 +24,12 @@ export function CompetitionPicker({
   testId: string
 }) {
   const toggle = (id: string) =>
-    onChange(selected.includes(id) ? selected.filter((c) => c !== id) : [...selected, id])
+    onChange(selected.includes(id) ? selected.filter(c => c !== id) : [...selected, id]);
 
   return (
     <div className={styles.leagueList} role="group" aria-label="Competiciones">
       {competitions.map((c) => {
-        const on = selected.includes(c.id)
+        const on = selected.includes(c.id);
         return (
           <button
             key={c.id}
@@ -43,10 +43,10 @@ export function CompetitionPicker({
             <span>{c.name}</span>
             <CheckSquare checked={on} />
           </button>
-        )
+        );
       })}
     </div>
-  )
+  );
 }
 
 export function DifficultyPicker({
@@ -62,7 +62,7 @@ export function DifficultyPicker({
     <fieldset className={styles.group}>
       <legend>Nivel de dificultad</legend>
       <div className={styles.options} role="radiogroup" aria-label="Nivel de dificultad">
-        {DIFFICULTIES.map((d) => (
+        {DIFFICULTIES.map(d => (
           <button
             key={d}
             type="button"
@@ -77,7 +77,7 @@ export function DifficultyPicker({
         ))}
       </div>
     </fieldset>
-  )
+  );
 }
 
 export function HintsPicker({
@@ -93,7 +93,7 @@ export function HintsPicker({
     <fieldset className={styles.group}>
       <legend>Pistas disponibles al día</legend>
       <div className={styles.options} role="radiogroup" aria-label="Pistas disponibles al día">
-        {HINTS.map((h) => (
+        {HINTS.map(h => (
           <button
             key={h}
             type="button"
@@ -108,5 +108,5 @@ export function HintsPicker({
         ))}
       </div>
     </fieldset>
-  )
+  );
 }

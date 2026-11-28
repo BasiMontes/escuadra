@@ -1,11 +1,11 @@
-import { ArrowRight, Check, ChevronDown, Clock } from 'lucide-react'
-import { Link } from '@platform/navigation/router'
-import { Button } from '@platform/design/Button'
-import { Logo } from '@platform/design/Logo'
-import { cx } from '@platform/design/cx'
-import { formatNumber } from '@platform/domain/game'
-import { DEMO_OPTIONS, FAQ, FEATURES, FIGURES, LEAGUES, NAV, SAMPLE_RANKING, STEPS } from './content'
-import styles from './Bienvenida.module.css'
+import { ArrowRight, Check, ChevronDown, Clock } from 'lucide-react';
+import { Link } from '@platform/navigation/router';
+import { Button } from '@platform/design/Button';
+import { Logo } from '@platform/design/Logo';
+import { cx } from '@platform/design/cx';
+import { formatNumber } from '@platform/domain/game';
+import { DEMO_OPTIONS, FAQ, FEATURES, FIGURES, LEAGUES, NAV, SAMPLE_RANKING, STEPS } from './content';
+import styles from './Bienvenida.module.css';
 
 /** Página pública de presentación. */
 export function Bienvenida() {
@@ -18,7 +18,7 @@ export function Bienvenida() {
             Escuadra
           </span>
           <nav aria-label="Secciones">
-            {NAV.map((item) => (
+            {NAV.map(item => (
               <a key={item.id} href={`#${item.id}`} data-testid={`landing-nav-${item.id}`}>
                 {item.label}
               </a>
@@ -86,7 +86,7 @@ export function Bienvenida() {
 
         <section className={styles.black} aria-label="En cifras">
           <dl className={cx(styles.inner, styles.figures)}>
-            {FIGURES.map((figure) => (
+            {FIGURES.map(figure => (
               <div key={figure.label}>
                 <dt>{figure.label}</dt>
                 <dd>{figure.value}</dd>
@@ -119,7 +119,7 @@ export function Bienvenida() {
             <h2>Más que una trivia</h2>
             <p className={styles.sub}>Pensado para jugar en un minuto y volver mañana.</p>
             <ul className={styles.features}>
-              {FEATURES.map((feature) => (
+              {FEATURES.map(feature => (
                 <li key={feature.title}>
                   <span aria-hidden="true">{feature.icon}</span>
                   <h3>{feature.title}</h3>
@@ -138,7 +138,7 @@ export function Bienvenida() {
               <p className={styles.sub}>Elige tu competición favorita y recibe preguntas de esa liga cada semana.</p>
             </div>
             <ul className={styles.leagues}>
-              {LEAGUES.map((league) => (
+              {LEAGUES.map(league => (
                 <li key={league}>{league}</li>
               ))}
             </ul>
@@ -164,7 +164,7 @@ export function Bienvenida() {
                 <span>Puntos</span>
               </p>
               <ul>
-                {SAMPLE_RANKING.map((row) => (
+                {SAMPLE_RANKING.map(row => (
                   <li key={row.rank} className={cx(row.name === 'TÚ' && styles.you)}>
                     <span>{row.rank}</span>
                     <strong>{row.name}</strong>
@@ -233,5 +233,5 @@ export function Bienvenida() {
         </div>
       </footer>
     </div>
-  )
+  );
 }

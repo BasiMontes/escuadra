@@ -1,4 +1,4 @@
-import { defineConfig, devices } from '@playwright/test'
+import { defineConfig, devices } from '@playwright/test';
 
 /**
  * Dos proyectos: móvil (390 de ancho, como el diseño) y desktop (1440×900).
@@ -6,10 +6,10 @@ import { defineConfig, devices } from '@playwright/test'
  * NAVEGADOR=webkit pasa la misma batería en el motor de Safari (sin las capturas visuales). Los
  * nombres de los proyectos no cambian porque los tests dependen de ellos.
  */
-const safari = process.env.NAVEGADOR === 'webkit'
-const movil = safari ? devices['iPhone 14'] : { ...devices['Desktop Chrome'], deviceScaleFactor: 2, hasTouch: true }
-const escritorio = safari ? devices['Desktop Safari'] : devices['Desktop Chrome']
-const launchOptions = !safari && process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {}
+const safari = process.env.NAVEGADOR === 'webkit';
+const movil = safari ? devices['iPhone 14'] : { ...devices['Desktop Chrome'], deviceScaleFactor: 2, hasTouch: true };
+const escritorio = safari ? devices['Desktop Safari'] : devices['Desktop Chrome'];
+const launchOptions = !safari && process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {};
 
 export default defineConfig({
   testDir: './e2e',
@@ -55,4 +55,4 @@ export default defineConfig({
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
   },
-})
+});

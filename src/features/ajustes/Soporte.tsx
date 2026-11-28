@@ -1,20 +1,21 @@
-import { useRef, useState, type FormEvent } from 'react'
-import { ChevronDown } from 'lucide-react'
-import { BlockTitle } from '@platform/design/BlockTitle'
-import { Button } from '@platform/design/Button'
-import { Card } from '@platform/design/Card'
-import { SelectField, TextArea } from '@platform/design/Field'
-import { ErrorNotice } from '@platform/design/States'
-import { useRepository } from '@platform/data/hooks'
-import { AppShell } from '@platform/layouts/AppShell'
-import { SUPPORT_MESSAGE_MAX, validateSupportMessage } from '@platform/domain/validation'
-import { SUPPORT_FAQ } from './faq'
-import styles from './Soporte.module.css'
+import { useRef, useState } from 'react';
+import type { FormEvent } from 'react';
+import { ChevronDown } from 'lucide-react';
+import { BlockTitle } from '@platform/design/BlockTitle';
+import { Button } from '@platform/design/Button';
+import { Card } from '@platform/design/Card';
+import { SelectField, TextArea } from '@platform/design/Field';
+import { ErrorNotice } from '@platform/design/States';
+import { useRepository } from '@platform/data/hooks';
+import { AppShell } from '@platform/layouts/AppShell';
+import { SUPPORT_MESSAGE_MAX, validateSupportMessage } from '@platform/domain/validation';
+import { SUPPORT_FAQ } from './faq';
+import styles from './Soporte.module.css';
 
-const SUBJECTS = ['Problema técnico', 'Error en una pregunta', 'Mi cuenta', 'Sugerencia'].map((s) => ({
+const SUBJECTS = ['Problema técnico', 'Error en una pregunta', 'Mi cuenta', 'Sugerencia'].map(s => ({
   value: s,
   label: s,
-}))
+}));
 
 export function Soporte() {
   return (
@@ -43,47 +44,49 @@ export function Soporte() {
         <Formulario />
       </div>
     </AppShell>
-  )
+  );
 }
 
 function Formulario() {
-  const repo = useRepository()
-  const sending = useRef(false)
-  const [subject, setSubject] = useState(SUBJECTS[0].value)
-  const [message, setMessage] = useState('')
-  const [error, setError] = useState<string | null>(null)
-  const [busy, setBusy] = useState(false)
-  const [failed, setFailed] = useState(false)
-  const [sent, setSent] = useState(false)
+  const repo = useRepository();
+  const sending = useRef(false);
+  const [subject, setSubject] = useState(SUBJECTS[0].value);
+  const [message, setMessage] = useState('');
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [sent, setSent] = useState(false);
 
   async function send() {
-    if (sending.current) return
-    sending.current = true
-    setBusy(true)
-    setFailed(false)
+    if (sending.current) { return; }
+    sending.current = true;
+    setBusy(true);
+    setFailed(false);
     try {
-      await repo.sendSupportTicket({ subject, message: message.trim() })
-      setMessage('')
-      setSent(true)
-    } catch {
-      setFailed(true)
-    } finally {
-      sending.current = false
-      setBusy(false)
+      await repo.sendSupportTicket({ subject, message: message.trim() });
+      setMessage('');
+      setSent(true);
+    }
+    catch {
+      setFailed(true);
+    }
+    finally {
+      sending.current = false;
+      setBusy(false);
     }
   }
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault()
-    setSent(false)
-    const problem = validateSupportMessage(message)
-    setError(problem)
+    e.preventDefault();
+    setSent(false);
+    const problem = validateSupportMessage(message);
+    setError(problem);
     if (problem) {
-      const form = e.currentTarget
-      requestAnimationFrame(() => form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus())
-      return
+      const form = e.currentTarget;
+      requestAnimationFrame(() => form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus());
+      return;
     }
-    void send()
+    void send();
   }
 
   return (
@@ -105,9 +108,9 @@ function Formulario() {
           placeholder="Escribe aquí lo que sucede en el campo..."
           value={message}
           onChange={(e) => {
-            setMessage(e.target.value)
-            setError(null)
-            setSent(false)
+            setMessage(e.target.value);
+            setError(null);
+            setSent(false);
           }}
           error={error ?? undefined}
           maxLength={SUPPORT_MESSAGE_MAX}
@@ -122,5 +125,5 @@ function Formulario() {
         </p>
       </form>
     </Card>
-  )
+  );
 }

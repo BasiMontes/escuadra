@@ -1,33 +1,33 @@
-import type { ReactNode } from 'react'
-import { History, Play, Shield, Trophy } from 'lucide-react'
-import { BallIcon } from '@platform/design/BallIcon'
-import { Button } from '@platform/design/Button'
-import { Card } from '@platform/design/Card'
-import { IconBox } from '@platform/design/Controls'
-import { EmptyCard, ErrorNotice, Skeleton } from '@platform/design/States'
-import { DifficultyTag, Tag } from '@platform/design/Tag'
-import { useLoad } from '@platform/data/hooks'
-import type { CommunityChallenge, Competition } from '@platform/domain/types'
-import { AppShell } from '@platform/layouts/AppShell'
-import styles from './EnCurso.module.css'
+import type { ReactNode } from 'react';
+import { History, Play, Shield, Trophy } from 'lucide-react';
+import { BallIcon } from '@platform/design/BallIcon';
+import { Button } from '@platform/design/Button';
+import { Card } from '@platform/design/Card';
+import { IconBox } from '@platform/design/Controls';
+import { EmptyCard, ErrorNotice, Skeleton } from '@platform/design/States';
+import { DifficultyTag, Tag } from '@platform/design/Tag';
+import { useLoad } from '@platform/data/hooks';
+import type { CommunityChallenge, Competition } from '@platform/domain/types';
+import { AppShell } from '@platform/layouts/AppShell';
+import styles from './EnCurso.module.css';
 
 const ICONS: Record<CommunityChallenge['icon'], ReactNode> = {
   trophy: <Trophy />,
   shield: <Shield />,
   ball: <BallIcon />,
-}
+};
 
-const ACTIONS: Record<CommunityChallenge['action'], { label: string; icon?: ReactNode }> = {
+const ACTIONS: Record<CommunityChallenge['action'], { label: string, icon?: ReactNode }> = {
   jugar: { label: 'Jugar', icon: <Play /> },
   seguir: { label: 'Seguir', icon: <History /> },
   empezar: { label: 'Empezar' },
-}
+};
 
 export function EnCurso() {
   const { data, error, loading, reload } = useLoad(async (r) => {
-    const [community, competitions] = await Promise.all([r.getCommunityChallenges(), r.getCompetitions()])
-    return { ...community, competitions }
-  })
+    const [community, competitions] = await Promise.all([r.getCommunityChallenges(), r.getCompetitions()]);
+    return { ...community, competitions };
+  });
 
   return (
     <AppShell tab="retos" title="En curso" parent="/retos" mobileBg="game">
@@ -39,11 +39,13 @@ export function EnCurso() {
             <h2 id="en-curso-titulo" className={styles.current}>
               En curso
             </h2>
-            {data.inProgress.length > 0 ? (
-              <CardList challenges={data.inProgress} competitions={data.competitions} />
-            ) : (
-              <EmptyCard message="No tienes retos en curso." actionLabel="Ver retos del día" to="/retos" />
-            )}
+            {data.inProgress.length > 0
+              ? (
+                  <CardList challenges={data.inProgress} competitions={data.competitions} />
+                )
+              : (
+                  <EmptyCard message="No tienes retos en curso." actionLabel="Ver retos del día" to="/retos" />
+                )}
           </section>
 
           {data.discover.length > 0 && (
@@ -57,20 +59,20 @@ export function EnCurso() {
         </div>
       )}
     </AppShell>
-  )
+  );
 }
 
-function CardList({ challenges, competitions }: { challenges: CommunityChallenge[]; competitions: Competition[] }) {
+function CardList({ challenges, competitions }: { challenges: CommunityChallenge[], competitions: Competition[] }) {
   return (
     <ul className={styles.list}>
       {challenges.map((challenge) => {
-        const action = ACTIONS[challenge.action]
+        const action = ACTIONS[challenge.action];
         return (
           <li key={challenge.id}>
             <Card as="article" shadow="md" className={styles.card} data-testid={`en-curso-tarjeta-${challenge.id}`}>
               <div className={styles.top}>
                 <div className={styles.names}>
-                  <Tag tone="slate">{competitions.find((c) => c.id === challenge.competitionId)?.short}</Tag>
+                  <Tag tone="slate">{competitions.find(c => c.id === challenge.competitionId)?.short}</Tag>
                   <h3>{challenge.title}</h3>
                 </div>
                 <IconBox size={42}>{ICONS[challenge.icon]}</IconBox>
@@ -91,8 +93,8 @@ function CardList({ challenges, competitions }: { challenges: CommunityChallenge
               </div>
             </Card>
           </li>
-        )
+        );
       })}
     </ul>
-  )
+  );
 }

@@ -1,9 +1,9 @@
-import type { ChallengeStatus, Difficulty } from './types'
+import type { ChallengeStatus, Difficulty } from './types';
 
-export const DIFFICULTY_LABEL: Record<Difficulty, string> = { facil: 'Fácil', medio: 'Medio', dificil: 'Difícil' }
+export const DIFFICULTY_LABEL: Record<Difficulty, string> = { facil: 'Fácil', medio: 'Medio', dificil: 'Difícil' };
 
 export const STATUS_LABEL: Record<ChallengeStatus, string> = {
   pendiente: 'Pendiente',
   aprobado: 'Aprobado',
   rechazado: 'Rechazado',
-}
+};

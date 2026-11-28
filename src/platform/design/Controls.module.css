@@ -17,7 +17,9 @@
   height: 26px;
   background: var(--c-grey-soft);
   border: 1px solid var(--c-ink);
-  transition: left 120ms ease, right 120ms ease;
+  transition:
+    left 120ms ease,
+    right 120ms ease;
 }
 
 .on .knob {

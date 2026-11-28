@@ -1,16 +1,16 @@
-import { useState } from 'react'
-import { ArrowRight, Bell, Flame, Lock, Trophy } from 'lucide-react'
-import { Button } from '@platform/design/Button'
-import { Card } from '@platform/design/Card'
-import { CheckSquare, IconBox, ProgressBar, RadioDot, StepBar, Toggle } from '@platform/design/Controls'
-import { SelectField, TextArea, TextField } from '@platform/design/Field'
-import { Logo } from '@platform/design/Logo'
-import { DifficultyTag, Tag } from '@platform/design/Tag'
-import styles from './Componentes.module.css'
+import { useState } from 'react';
+import { ArrowRight, Bell, Flame, Lock, Trophy } from 'lucide-react';
+import { Button } from '@platform/design/Button';
+import { Card } from '@platform/design/Card';
+import { CheckSquare, IconBox, ProgressBar, RadioDot, StepBar, Toggle } from '@platform/design/Controls';
+import { SelectField, TextArea, TextField } from '@platform/design/Field';
+import { Logo } from '@platform/design/Logo';
+import { DifficultyTag, Tag } from '@platform/design/Tag';
+import styles from './Componentes.module.css';
 
 /** Catálogo visual de componentes. Ruta: /componentes (solo desarrollo). */
 export function Componentes() {
-  const [on, setOn] = useState(true)
+  const [on, setOn] = useState(true);
   return (
     <div className={`bg-pattern ${styles.page}`}>
       <h1 className={styles.h1}>Escuadra · componentes</h1>
@@ -113,7 +113,7 @@ export function Componentes() {
         <h2>Controles</h2>
         <div className={styles.row}>
           <Toggle checked={on} onChange={setOn} label="Ejemplo" />
-          <Toggle checked={!on} onChange={(v) => setOn(!v)} label="Ejemplo 2" />
+          <Toggle checked={!on} onChange={v => setOn(!v)} label="Ejemplo 2" />
           <RadioDot checked />
           <RadioDot checked={false} />
           <CheckSquare checked />
@@ -139,5 +139,5 @@ export function Componentes() {
         </div>
       </section>
     </div>
-  )
+  );
 }

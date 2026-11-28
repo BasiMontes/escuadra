@@ -1,21 +1,21 @@
-import { useNavigate } from '@platform/navigation/router'
-import { ArrowRight, BarChart3, Lightbulb, Trophy } from 'lucide-react'
-import { Button } from '@platform/design/Button'
-import { Card } from '@platform/design/Card'
-import { cx } from '@platform/design/cx'
-import { CompetitionPicker, DifficultyPicker, HintsPicker } from '@platform/design/GamePickers'
-import { Logo } from '@platform/design/Logo'
-import { useLoad, useRepository } from '@platform/data/hooks'
-import { DIFFICULTY_LABEL } from '@platform/domain/labels'
-import { OnboardingShell, StickyAction } from './OnboardingShell'
-import { useOnboarding } from './onboardingState'
-import styles from './Onboarding.module.css'
+import { useNavigate } from '@platform/navigation/router';
+import { ArrowRight, BarChart3, Lightbulb, Trophy } from 'lucide-react';
+import { Button } from '@platform/design/Button';
+import { Card } from '@platform/design/Card';
+import { cx } from '@platform/design/cx';
+import { CompetitionPicker, DifficultyPicker, HintsPicker } from '@platform/design/GamePickers';
+import { Logo } from '@platform/design/Logo';
+import { useLoad, useRepository } from '@platform/data/hooks';
+import { DIFFICULTY_LABEL } from '@platform/domain/labels';
+import { OnboardingShell, StickyAction } from './OnboardingShell';
+import { useOnboarding } from './onboardingState';
+import styles from './Onboarding.module.css';
 
 export function Competiciones() {
-  const navigate = useNavigate()
-  const { draft, update } = useOnboarding()
-  const { data: competitions } = useLoad((r) => r.getCompetitions())
-  const canContinue = draft.competitions.length > 0
+  const navigate = useNavigate();
+  const { draft, update } = useOnboarding();
+  const { data: competitions } = useLoad(async r => r.getCompetitions());
+  const canContinue = draft.competitions.length > 0;
 
   const continueButton = (
     <Button
@@ -27,7 +27,7 @@ export function Competiciones() {
     >
       Continuar
     </Button>
-  )
+  );
 
   return (
     <OnboardingShell step={2}>
@@ -46,24 +46,24 @@ export function Competiciones() {
         <CompetitionPicker
           competitions={competitions ?? []}
           selected={draft.competitions}
-          onChange={(ids) => update({ competitions: ids })}
+          onChange={ids => update({ competitions: ids })}
           testId="competicion"
         />
       </div>
       <StickyAction className={styles.mobileOnly}>{continueButton}</StickyAction>
     </OnboardingShell>
-  )
+  );
 }
 
 export function Configuracion() {
-  const navigate = useNavigate()
-  const { draft, update } = useOnboarding()
+  const navigate = useNavigate();
+  const { draft, update } = useOnboarding();
 
   const next = (
     <Button block className={styles.submit} onClick={() => navigate('/onboarding/resumen')} data-testid="configuracion-ver-resumen">
       Ver resumen
     </Button>
-  )
+  );
 
   return (
     <OnboardingShell step={3}>
@@ -72,27 +72,27 @@ export function Configuracion() {
           <h1 className={styles.configTitle}>Configuración</h1>
           <p className={styles.configSub}>Personaliza tu experiencia</p>
 
-          <DifficultyPicker value={draft.difficulty} onChange={(difficulty) => update({ difficulty })} testId="configuracion" />
-          <HintsPicker value={draft.hintsPerDay} onChange={(hintsPerDay) => update({ hintsPerDay })} testId="configuracion" />
+          <DifficultyPicker value={draft.difficulty} onChange={difficulty => update({ difficulty })} testId="configuracion" />
+          <HintsPicker value={draft.hintsPerDay} onChange={hintsPerDay => update({ hintsPerDay })} testId="configuracion" />
         </Card>
         <div className={styles.desktopOnly}>{next}</div>
       </div>
       <StickyAction className={styles.mobileOnly}>{next}</StickyAction>
     </OnboardingShell>
-  )
+  );
 }
 
 export function Resumen() {
-  const repo = useRepository()
-  const navigate = useNavigate()
-  const { draft } = useOnboarding()
-  const { data: competitions } = useLoad((r) => r.getCompetitions())
-  const chosen = competitions?.filter((c) => draft.competitions.includes(c.id)) ?? []
+  const repo = useRepository();
+  const navigate = useNavigate();
+  const { draft } = useOnboarding();
+  const { data: competitions } = useLoad(async r => r.getCompetitions());
+  const chosen = competitions?.filter(c => draft.competitions.includes(c.id)) ?? [];
 
   async function start() {
-    await repo.updateSettings({ competitions: draft.competitions, difficulty: draft.difficulty, hintsPerDay: draft.hintsPerDay })
-    const daily = await repo.getDailyChallenge()
-    navigate(`/retos/${daily.id}/intro`)
+    await repo.updateSettings({ competitions: draft.competitions, difficulty: draft.difficulty, hintsPerDay: draft.hintsPerDay });
+    const daily = await repo.getDailyChallenge();
+    navigate(`/retos/${daily.id}/intro`);
   }
 
   return (
@@ -102,7 +102,7 @@ export function Resumen() {
         <h1 className={styles.summaryTitle}>¡Bienvenido!</h1>
         <p className={styles.summaryText}>Todo listo para demostrar cuánto sabes de fútbol.</p>
         <ul className={styles.chips} data-testid="resumen-elecciones">
-          {chosen.map((c) => (
+          {chosen.map(c => (
             <li key={c.id} className={styles.chip}>
               <Trophy aria-hidden="true" />
               <span>{c.name}</span>
@@ -124,5 +124,5 @@ export function Resumen() {
         </Button>
       </Card>
     </OnboardingShell>
-  )
+  );
 }

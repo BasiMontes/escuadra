@@ -1,6 +1,6 @@
-import { CHALLENGE_SECONDS, DIFFICULTY_MULTIPLIER, HINT_PENALTY, formatNumber } from '@platform/domain/game'
+import { CHALLENGE_SECONDS, DIFFICULTY_MULTIPLIER, formatNumber, HINT_PENALTY } from '@platform/domain/game';
 
-const { facil, medio, dificil } = DIFFICULTY_MULTIPLIER
+const { facil, medio, dificil } = DIFFICULTY_MULTIPLIER;
 
 /** Preguntas frecuentes de Soporte. Las cifras salen de las reglas del juego. */
 export const SUPPORT_FAQ = [
@@ -20,4 +20,4 @@ export const SUPPORT_FAQ = [
     question: 'Reglas del torneo',
     answer: `Tienes ${CHALLENGE_SECONDS} segundos por reto y cuanto antes aciertes, más puntos sumas. La dificultad multiplica la puntuación: Fácil ×${formatNumber(facil)}, Medio ×${formatNumber(medio)} y Difícil ×${formatNumber(dificil)}.`,
   },
-]
+];

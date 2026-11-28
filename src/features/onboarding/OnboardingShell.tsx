@@ -1,12 +1,12 @@
-import type { ReactNode } from 'react'
-import { useNavigate } from '@platform/navigation/router'
-import { ArrowLeft } from 'lucide-react'
-import { Logo } from '@platform/design/Logo'
-import { StepBar } from '@platform/design/Controls'
-import { cx } from '@platform/design/cx'
-import styles from './OnboardingShell.module.css'
+import type { ReactNode } from 'react';
+import { useNavigate } from '@platform/navigation/router';
+import { ArrowLeft } from 'lucide-react';
+import { Logo } from '@platform/design/Logo';
+import { StepBar } from '@platform/design/Controls';
+import { cx } from '@platform/design/cx';
+import styles from './OnboardingShell.module.css';
 
-type Props = {
+interface Props {
   /** Segmentos completados de la barra de pasos (1 a 3), o null para ocultarla */
   step: number | null
   /** Mostrar botón de volver */
@@ -18,7 +18,7 @@ type Props = {
 
 /** Pantallas de acceso y primeros pasos: fondo amarillo con patrón, sin navegación principal. */
 export function OnboardingShell({ step, back = true, layout = 'center', children }: Props) {
-  const navigate = useNavigate()
+  const navigate = useNavigate();
   return (
     <div className={cx('bg-pattern', styles.page, !back && styles.noBack)}>
       <header className={styles.top}>
@@ -41,10 +41,10 @@ export function OnboardingShell({ step, back = true, layout = 'center', children
       </header>
       <main className={cx(styles.body, styles[layout])}>{children}</main>
     </div>
-  )
+  );
 }
 
 /** Botón principal que en móvil queda fijo abajo sobre una franja amarilla; en desktop va en su sitio. */
-export function StickyAction({ children, className }: { children: ReactNode; className?: string }) {
-  return <div className={cx(styles.sticky, className)}>{children}</div>
+export function StickyAction({ children, className }: { children: ReactNode, className?: string }) {
+  return <div className={cx(styles.sticky, className)}>{children}</div>;
 }
