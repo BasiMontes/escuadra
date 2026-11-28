@@ -7,7 +7,7 @@ import { CHALLENGE_SECONDS } from '@platform/domain/game';
 import type { ResultState } from './resultState';
 
 /** Pausa para que se vea la opción elegida antes de pasar al resultado */
-export const ANSWER_PAUSE_MS = 600;
+const ANSWER_PAUSE_MS = 600;
 const TICK_MS = 200;
 
 const wait = async (ms: number) => new Promise(resolve => setTimeout(resolve, ms));

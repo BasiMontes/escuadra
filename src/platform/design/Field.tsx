@@ -29,7 +29,7 @@ function FieldWrap({ id, label, error, hint, className, children }: Wrap & { id:
             </p>
           )
         : (
-            hint && <div className={styles.hint}>{hint}</div>
+            hint ? <div className={styles.hint}>{hint}</div> : null
           )}
     </div>
   );

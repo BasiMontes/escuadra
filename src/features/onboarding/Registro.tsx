@@ -59,7 +59,7 @@ export function Registro() {
         </p>
       )}
     >
-      <form className={styles.form} onSubmit={onSubmit} noValidate>
+      <form className={styles.form} onSubmit={(e) => { void onSubmit(e); }} noValidate>
         <TextField
           label="Nombre de usuario"
           look="flat"

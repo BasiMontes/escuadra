@@ -60,7 +60,7 @@ export function Entrar() {
         </>
       )}
     >
-      <form className={styles.form} onSubmit={onSubmit} noValidate>
+      <form className={styles.form} onSubmit={(e) => { void onSubmit(e); }} noValidate>
         <TextField
           label="Correo electrónico"
           look="flat"

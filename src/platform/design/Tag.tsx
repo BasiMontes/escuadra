@@ -19,7 +19,7 @@ interface Props {
 export function Tag({ tone = 'black', size = 'sm', icon, children, className, ...rest }: Props) {
   return (
     <span className={cx(styles.tag, styles[tone], styles[size], className)} data-testid={rest['data-testid']}>
-      {icon && <span className={styles.icon} aria-hidden="true">{icon}</span>}
+      {icon ? <span className={styles.icon} aria-hidden="true">{icon}</span> : null}
       {children}
     </span>
   );

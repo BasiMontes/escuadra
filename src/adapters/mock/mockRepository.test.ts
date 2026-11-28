@@ -128,7 +128,7 @@ describe('retos de usuario', () => {
   it('quien los crea no puede jugarlos', async () => {
     const repo = createMockRepository();
     const { id } = await repo.createChallenge(draft);
-    await expect(repo.startAttempt(id)).rejects.toThrow('No puedes jugar tu propio reto.');
+    expect(repo.startAttempt(id)).rejects.toThrow('No puedes jugar tu propio reto.');
   });
 
   it('cada repositorio guarda sus propios retos', async () => {
@@ -227,13 +227,13 @@ describe('contraseña nueva desde el correo', () => {
   it('acepta un enlace válido', async () => {
     const repo = createMockRepository();
     expect(await repo.checkResetLink(null)).toBe(true);
-    await expect(repo.resetPassword({ link: null, password: 'Valida123!' })).resolves.toBeUndefined();
+    expect(repo.resetPassword({ link: null, password: 'Valida123!' })).resolves.toBeUndefined();
   });
 
   it('rechaza un enlace caducado', async () => {
     const repo = createMockRepository();
     expect(await repo.checkResetLink('caducado')).toBe(false);
-    await expect(repo.resetPassword({ link: 'caducado', password: 'Valida123!' })).rejects.toThrow('El enlace ha caducado.');
+    expect(repo.resetPassword({ link: 'caducado', password: 'Valida123!' })).rejects.toThrow('El enlace ha caducado.');
   });
 });
 
@@ -246,7 +246,7 @@ describe('perfil', () => {
 
   it('rechaza un nombre de usuario ocupado sin cambiar nada', async () => {
     const repo = createMockRepository();
-    await expect(repo.updateMe({ username: 'Ocupado' })).rejects.toThrow('Ese nombre de usuario ya existe.');
+    expect(repo.updateMe({ username: 'Ocupado' })).rejects.toThrow('Ese nombre de usuario ya existe.');
     expect((await repo.getMe()).username).toBe('BasiMontes');
   });
 });

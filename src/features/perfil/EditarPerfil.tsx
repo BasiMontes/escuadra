@@ -96,7 +96,7 @@ function Formulario({ profile }: { profile: Profile }) {
   }
 
   return (
-    <form className={styles.form} onSubmit={onSubmit} noValidate>
+    <form className={styles.form} onSubmit={(e) => { void onSubmit(e); }} noValidate>
       <div className={styles.photo}>
         <div className={styles.avatar}>
           <img src={values.avatarUrl ?? '/img/avatar-generico.jpg'} alt="" data-testid="editar-foto" />

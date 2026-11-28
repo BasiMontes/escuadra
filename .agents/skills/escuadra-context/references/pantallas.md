@@ -10,9 +10,10 @@ bloque nuevo se anota con `bun run guard:manifest`.
 - `src/app/`: una ruta por pantalla, que solo reexporta el componente. `providers.tsx` pinta la app
   únicamente en el navegador y mantiene los datos de ejemplo entre rutas; los layouts de `onboarding`
   y `crear` conservan sus borradores.
-- `src/platform/navigation/`: `router.tsx`, la navegación que usan las pantallas (`Link`, `useNavigate`,
-  `useLocation`…); no importar `next/navigation` desde una pantalla. `entryState.ts`: datos que una
-  pantalla deja a la siguiente (resultado, aviso de perfil).
+- `src/platform/navigation/`: `router.ts`, la única puerta a la navegación de las pantallas (`Link`,
+  `useNavigate`, `useLocation`…), con los componentes en `components.tsx` y los hooks en `hooks.ts`;
+  no importar `next/navigation` desde una pantalla. `entryState.ts`: datos que una pantalla deja a la
+  siguiente (resultado, aviso de perfil).
 - `src/platform/design/`: Button, Card, Tag y DifficultyTag, TextField, TextArea y SelectField,
   Controls (Toggle, RadioDot, CheckSquare, ProgressBar, StepBar, IconBox), Logo (`border`, `shadow`).
   `styles/tokens.css`: colores, bordes, sombras y patrón. Nunca valores sueltos en componentes.
