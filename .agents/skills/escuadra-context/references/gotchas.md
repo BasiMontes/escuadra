@@ -12,3 +12,10 @@
 - Next reescribe `history.state` en cada navegación. Lo que deba quedar en una entrada se guarda desde
   la pantalla de destino (`entryState`), y los parámetros de la URL se cambian con `history`, que no
   pide la página al servidor.
+- El orden de los imports decide el orden de carga de los CSS Modules y, con dos reglas de la misma
+  especificidad, cuál gana. Por eso `perfectionist/sort-imports` está desactivada; los tests de flujo
+  no detectan estos cambios, las capturas sí.
+- La autocorrección de `style/jsx-one-expression-per-line` borraba el espacio entre un texto y una
+  expresión ("Top5 %"). Está desactivada.
+- Tras navegar en cliente, Next deja un instante la pestaña sin título: antes de pasar axe, esperar
+  con `toHaveTitle`.
