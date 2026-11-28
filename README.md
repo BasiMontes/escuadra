@@ -70,14 +70,14 @@ Antes de aprobar una captura nueva, compárala con la pantalla correspondiente d
 ```
 src/
   app/          Rutas de Next: una carpeta por pantalla; la app se pinta solo en el navegador
-  spa/          Pantallas de Escuadra, pendientes de pasar a features/
-  features/     Base de la plantilla: cuentas, consentimiento y salud (sin usar todavía)
-  adapters/     Llamadas a servicios externos
-  platform/     Entorno, seguridad y observabilidad
+  features/     Una carpeta por bloque de pantallas, con index.ts como única puerta; también las de
+                la plantilla: cuentas, consentimiento y salud (sin usar todavía)
+  adapters/     Datos de ejemplo (mock/) y llamadas a servicios externos
+  platform/     Lo compartido: reglas, diseño, navegación y marco de pantalla; y la base de la plantilla
 e2e/            Tests de Playwright
 ```
 
-El reparto en capas está en marcha: ver [`tasks/mapa-capas.md`](tasks/mapa-capas.md).
+Cada capa solo importa de las que tiene debajo: ver [`tasks/mapa-capas.md`](tasks/mapa-capas.md).
 
 ## Convenciones
 

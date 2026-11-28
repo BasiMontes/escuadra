@@ -33,7 +33,6 @@ export default antfu(
       'modules/**',
       // Temporary: code carried over from the Vite app, linted by Oxlint and type-checked meanwhile.
       // Removed with the layer reorganisation (tasks/plan.md, task 15).
-      'src/spa/**',
       'src/features/catalogo/**',
       'src/features/inicio/**',
       'src/features/landing/**',
