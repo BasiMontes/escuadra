@@ -1,8 +1,8 @@
-import type { HTMLAttributes, ReactNode } from 'react'
-import { cx } from './cx'
-import styles from './Card.module.css'
+import type { HTMLAttributes, ReactNode } from 'react';
+import { cx } from './cx';
+import styles from './Card.module.css';
 
-export type CardTone = 'white' | 'cream' | 'black' | 'yellow' | 'green' | 'coral' | 'orange' | 'locked'
+export type CardTone = 'white' | 'cream' | 'black' | 'yellow' | 'green' | 'coral' | 'orange' | 'locked';
 
 type Props = HTMLAttributes<HTMLElement> & {
   tone?: CardTone
@@ -15,7 +15,7 @@ type Props = HTMLAttributes<HTMLElement> & {
   pad?: 'none' | 'sm' | 'md' | 'lg'
   as?: 'section' | 'article' | 'div' | 'header' | 'aside'
   children: ReactNode
-}
+};
 
 export function Card({
   tone = 'white',
@@ -44,5 +44,5 @@ export function Card({
     >
       {children}
     </Tag>
-  )
+  );
 }

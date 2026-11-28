@@ -11,9 +11,9 @@ import type {
   RankingRow,
   UserSettings,
   UserStats,
-} from '@platform/domain/types'
+} from '@platform/domain/types';
 
-export const TODAY = '2026-03-03'
+export const TODAY = '2026-03-03';
 
 export const competitions: Competition[] = [
   { id: 'premier', slug: 'premier-league', name: 'Premier League', short: 'Premier League' },
@@ -23,7 +23,7 @@ export const competitions: Competition[] = [
   { id: 'ligue1', slug: 'ligue-1', name: 'Ligue 1', short: 'Ligue 1' },
   { id: 'uefa', slug: 'champions-uefa-conference', name: 'Champions, UEFA, Conference', short: 'Champions' },
   { id: 'internacional', slug: 'competiciones-internacionales', name: 'Competiciones internacionales', short: 'Internacional' },
-]
+];
 
 export const me: Profile = {
   id: 'u-basimontes',
@@ -34,7 +34,7 @@ export const me: Profile = {
   title: 'Goleador estrella',
   isPublic: true,
   showInRanking: true,
-}
+};
 
 export const mySettings: UserSettings = {
   difficulty: 'medio',
@@ -43,7 +43,7 @@ export const mySettings: UserSettings = {
   notifDaily: true,
   notifAchievements: false,
   notifFriends: true,
-}
+};
 
 export const myStats: UserStats = {
   streak: 0,
@@ -57,7 +57,7 @@ export const myStats: UserStats = {
   weeklyRank: 1248,
   weeklyPoints: 850,
   notificationResponseRate: 0.75,
-}
+};
 
 const balonDeOro: Challenge = {
   id: 'balon-oro-2018',
@@ -80,7 +80,7 @@ const balonDeOro: Challenge = {
   completedBy: 1240,
   status: 'aprobado',
   createdBy: null,
-}
+};
 
 /** Reto creado por un usuario: respuesta libre y sin opciones */
 function communityChallenge(
@@ -97,7 +97,7 @@ function communityChallenge(
     completedBy: 0,
     status: 'aprobado',
     createdBy: 'u2',
-  }
+  };
 }
 
 /** Reto creado por el usuario de ejemplo, en un estado de revisión concreto */
@@ -107,7 +107,7 @@ function ownChallenge(
     'id' | 'competitionId' | 'difficulty' | 'basePoints' | 'title' | 'question' | 'hints' | 'status' | 'rejectionReason'
   >,
 ): Challenge {
-  return { ...data, kind: 'usuario', answerType: 'libre', imageUrl: '/img/estadio.jpg', unlockDate: TODAY, options: [], completedBy: 0, createdBy: me.id }
+  return { ...data, kind: 'usuario', answerType: 'libre', imageUrl: '/img/estadio.jpg', unlockDate: TODAY, options: [], completedBy: 0, createdBy: me.id };
 }
 
 export const challenges: Challenge[] = [
@@ -234,7 +234,7 @@ export const challenges: Challenge[] = [
     status: 'aprobado',
     createdBy: null,
   },
-]
+];
 
 /** Respuestas correctas (en Supabase nunca se envían al navegador). */
 export const correctAnswers: Record<string, string> = {
@@ -248,21 +248,21 @@ export const correctAnswers: Record<string, string> = {
   'mundiales-90s': 'Francia',
   'leyendas-madrid': 'Cristiano Ronaldo',
   'estrellas-italianas': 'Roberto Baggio',
-}
+};
 
 /** Retos "En curso" y "Descubrir" (creados por la comunidad) */
 export const inProgress: Array<Pick<CommunityChallenge, 'id' | 'icon' | 'action'>> = [
   { id: 'mundiales-90s', icon: 'trophy', action: 'jugar' },
   { id: 'leyendas-madrid', icon: 'shield', action: 'seguir' },
-]
-export const discover: typeof inProgress = [{ id: 'estrellas-italianas', icon: 'ball', action: 'empezar' }]
+];
+export const discover: typeof inProgress = [{ id: 'estrellas-italianas', icon: 'ball', action: 'empezar' }];
 
 export const weeklyRanking: RankingRow[] = [
   { rank: 1, userId: 'u1', username: 'GOLAZO_MASTER', avatarUrl: null, titles: 12, points: 4920 },
   { rank: 2, userId: 'u2', username: 'STRIKER_99', avatarUrl: null, titles: 8, points: 4750 },
   { rank: 3, userId: 'u3', username: 'VAR_CHECK', avatarUrl: null, titles: 5, points: 4610 },
   { rank: 4, userId: 'u4', username: 'TIKITAKA', avatarUrl: null, titles: 4, points: 4485 },
-]
+];
 
 export const achievements: Achievement[] = [
   {
@@ -287,4 +287,4 @@ export const achievements: Achievement[] = [
     unlockedMessage: 'Has terminado un día sin errores. ¡Eres imparable!',
   },
   { code: 'bota-de-oro', name: 'Bota de oro', description: 'Máxima puntuación mensual de tu región.', icon: 'award', state: 'bloqueado', progress: 0 },
-]
+];

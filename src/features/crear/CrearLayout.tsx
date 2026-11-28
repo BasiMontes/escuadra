@@ -1,14 +1,14 @@
-import type { ReactNode } from 'react'
-import { BackButton } from '@platform/design/BackButton'
-import { Card } from '@platform/design/Card'
-import { ProgressBar } from '@platform/design/Controls'
-import { cx } from '@platform/design/cx'
-import { AppShell } from '@platform/layouts/AppShell'
-import styles from './CrearLayout.module.css'
+import type { ReactNode } from 'react';
+import { BackButton } from '@platform/design/BackButton';
+import { Card } from '@platform/design/Card';
+import { ProgressBar } from '@platform/design/Controls';
+import { cx } from '@platform/design/cx';
+import { AppShell } from '@platform/layouts/AppShell';
+import styles from './CrearLayout.module.css';
 
-const TOTAL_STEPS = 4
+const TOTAL_STEPS = 4;
 
-type Props = {
+interface Props {
   step: number
   title: string
   subtitle?: string
@@ -19,7 +19,7 @@ type Props = {
 
 /** Estructura común de los pasos: cabecera y progreso a la izquierda, contenido en panel. */
 export function CrearLayout({ step, title, subtitle, onBack, children }: Props) {
-  const progress = step / TOTAL_STEPS
+  const progress = step / TOTAL_STEPS;
   return (
     <AppShell tab="retos" title="Crear reto" mobileBg="game" narrow>
       <div className={styles.screen}>
@@ -46,5 +46,5 @@ export function CrearLayout({ step, title, subtitle, onBack, children }: Props) 
         <div className={styles.panel}>{children}</div>
       </div>
     </AppShell>
-  )
+  );
 }

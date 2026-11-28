@@ -1,47 +1,48 @@
-import { useRef, useState, type FormEvent } from 'react'
-import { Plus, Trash2 } from 'lucide-react'
-import { Navigate, useNavigate } from '@platform/navigation/router'
-import { Button } from '@platform/design/Button'
-import { TextField } from '@platform/design/Field'
-import { ErrorNotice } from '@platform/design/States'
-import { cx } from '@platform/design/cx'
-import { useRepository } from '@platform/data/hooks'
-import type { NewChallengeDraft } from '@platform/domain/types'
-import { CHALLENGE_LIMITS, validateAnswer, validateHint } from '@platform/domain/validation'
-import { CrearLayout } from './CrearLayout'
-import { isStep2Done, useCrear } from './crearState'
-import { focusFirstError } from './focusFirstError'
-import styles from './PasoPistas.module.css'
+import { useRef, useState } from 'react';
+import type { FormEvent } from 'react';
+import { Plus, Trash2 } from 'lucide-react';
+import { Navigate, useNavigate } from '@platform/navigation/router';
+import { Button } from '@platform/design/Button';
+import { TextField } from '@platform/design/Field';
+import { ErrorNotice } from '@platform/design/States';
+import { cx } from '@platform/design/cx';
+import { useRepository } from '@platform/data/hooks';
+import type { NewChallengeDraft } from '@platform/domain/types';
+import { CHALLENGE_LIMITS, validateAnswer, validateHint } from '@platform/domain/validation';
+import { CrearLayout } from './CrearLayout';
+import { isStep2Done, useCrear } from './crearState';
+import { focusFirstError } from './focusFirstError';
+import styles from './PasoPistas.module.css';
 
-type Errors = { hints: Record<number, string>; answer?: string }
+interface Errors { hints: Record<number, string>, answer?: string }
 
-const NO_ERRORS: Errors = { hints: {} }
+const NO_ERRORS: Errors = { hints: {} };
 
 /** Paso 3: pistas, respuesta correcta y publicación. */
 export function PasoPistas() {
-  const { draft, update, publish, published } = useCrear()
-  const repo = useRepository()
-  const navigate = useNavigate()
-  const [errors, setErrors] = useState<Errors>(NO_ERRORS)
-  const [sending, setSending] = useState(false)
-  const [failed, setFailed] = useState(false)
-  const sendingRef = useRef(false)
+  const { draft, update, publish, published } = useCrear();
+  const repo = useRepository();
+  const navigate = useNavigate();
+  const [errors, setErrors] = useState<Errors>(NO_ERRORS);
+  const [sending, setSending] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const sendingRef = useRef(false);
 
   // Al publicar, el borrador se vacía: no hay que volver al paso 1 mientras se navega al resumen
-  if (!isStep2Done(draft)) return <Navigate to={published ? '/crear/4' : '/crear/1'} replace />
+  if (!isStep2Done(draft)) { return <Navigate to={published ? '/crear/4' : '/crear/1'} replace />; }
 
-  const canAdd = draft.hints.length < CHALLENGE_LIMITS.hintsMax
+  const canAdd = draft.hints.length < CHALLENGE_LIMITS.hintsMax;
 
   function setHint(key: number, text: string) {
-    update({ hints: draft.hints.map((h) => (h.key === key ? { ...h, text } : h)) })
-    setErrors((x) => ({ ...x, hints: { ...x.hints, [key]: '' } }))
+    update({ hints: draft.hints.map(h => (h.key === key ? { ...h, text } : h)) });
+    setErrors(x => ({ ...x, hints: { ...x.hints, [key]: '' } }));
   }
 
   async function send() {
-    if (sendingRef.current) return
-    sendingRef.current = true
-    setSending(true)
-    setFailed(false)
+    if (sendingRef.current) { return; }
+    sendingRef.current = true;
+    setSending(true);
+    setFailed(false);
     const challenge: NewChallengeDraft = {
       title: draft.title.trim(),
       description: draft.question.trim(),
@@ -49,31 +50,32 @@ export function PasoPistas() {
       competitionId: draft.competitionId,
       difficulty: draft.difficulty,
       basePoints: Number(draft.basePoints),
-      hints: draft.hints.map((h) => h.text.trim()),
+      hints: draft.hints.map(h => h.text.trim()),
       answer: draft.answer.trim(),
-    }
+    };
     try {
-      const { id } = await repo.createChallenge(challenge)
-      publish({ id, challenge })
-      navigate('/crear/4', { replace: true })
-    } catch {
-      setFailed(true)
-      setSending(false)
-      sendingRef.current = false
+      const { id } = await repo.createChallenge(challenge);
+      publish({ id, challenge });
+      navigate('/crear/4', { replace: true });
+    }
+    catch {
+      setFailed(true);
+      setSending(false);
+      sendingRef.current = false;
     }
   }
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault()
-    const hintErrors: Record<number, string> = {}
+    e.preventDefault();
+    const hintErrors: Record<number, string> = {};
     for (const h of draft.hints) {
-      const problem = validateHint(h.text)
-      if (problem) hintErrors[h.key] = problem
+      const problem = validateHint(h.text);
+      if (problem) { hintErrors[h.key] = problem; }
     }
-    const answer = validateAnswer(draft.answer) ?? undefined
-    setErrors({ hints: hintErrors, answer })
-    if (answer || Object.keys(hintErrors).length > 0) return focusFirstError(e.currentTarget)
-    void send()
+    const answer = validateAnswer(draft.answer) ?? undefined;
+    setErrors({ hints: hintErrors, answer });
+    if (answer || Object.keys(hintErrors).length > 0) { return focusFirstError(e.currentTarget); }
+    void send();
   }
 
   return (
@@ -93,8 +95,7 @@ export function PasoPistas() {
               iconLeft={<Plus />}
               disabled={!canAdd}
               onClick={() =>
-                update({ hints: [...draft.hints, { key: Math.max(...draft.hints.map((h) => h.key)) + 1, text: '' }] })
-              }
+                update({ hints: [...draft.hints, { key: Math.max(...draft.hints.map(h => h.key)) + 1, text: '' }] })}
               data-testid="crear-agregar-pista"
             >
               Agregar
@@ -102,8 +103,8 @@ export function PasoPistas() {
           </div>
           <ol className={styles.list}>
             {draft.hints.map((hint, i) => {
-              const error = errors.hints[hint.key]
-              const errorId = `crear-pista-error-${hint.key}`
+              const error = errors.hints[hint.key];
+              const errorId = `crear-pista-error-${hint.key}`;
               return (
                 <li key={hint.key}>
                   <div className={styles.row}>
@@ -119,7 +120,7 @@ export function PasoPistas() {
                           placeholder="Ej. El equipo juega en Londres."
                           maxLength={CHALLENGE_LIMITS.hintMax}
                           value={hint.text}
-                          onChange={(e) => setHint(hint.key, e.target.value)}
+                          onChange={e => setHint(hint.key, e.target.value)}
                           data-testid={`crear-pista-${i + 1}`}
                         />
                       </div>
@@ -129,7 +130,7 @@ export function PasoPistas() {
                       className={styles.remove}
                       aria-label={`Eliminar pista ${i + 1}`}
                       disabled={draft.hints.length === 1}
-                      onClick={() => update({ hints: draft.hints.filter((h) => h.key !== hint.key) })}
+                      onClick={() => update({ hints: draft.hints.filter(h => h.key !== hint.key) })}
                       data-testid={`crear-eliminar-pista-${i + 1}`}
                     >
                       <Trash2 aria-hidden="true" />
@@ -141,7 +142,7 @@ export function PasoPistas() {
                     </p>
                   )}
                 </li>
-              )
+              );
             })}
           </ol>
         </section>
@@ -152,8 +153,8 @@ export function PasoPistas() {
           hint="* La respuesta no distingue entre mayúsculas y minúsculas."
           value={draft.answer}
           onChange={(e) => {
-            update({ answer: e.target.value })
-            setErrors((x) => ({ ...x, answer: undefined }))
+            update({ answer: e.target.value });
+            setErrors(x => ({ ...x, answer: undefined }));
           }}
           error={errors.answer}
           maxLength={CHALLENGE_LIMITS.answerMax}
@@ -167,5 +168,5 @@ export function PasoPistas() {
         </Button>
       </form>
     </CrearLayout>
-  )
+  );
 }

@@ -1,12 +1,12 @@
-import { type ReactNode } from 'react'
-import { Card } from '@platform/design/Card'
-import { Logo } from '@platform/design/Logo'
-import { OnboardingShell } from './OnboardingShell'
-import styles from './Onboarding.module.css'
+import type { ReactNode } from 'react';
+import { Card } from '@platform/design/Card';
+import { Logo } from '@platform/design/Logo';
+import { OnboardingShell } from './OnboardingShell';
+import styles from './Onboarding.module.css';
 
-const APP_VERSION = 'Versión 1.0.4'
+const APP_VERSION = 'Versión 1.0.4';
 
-export type Errors = Record<string, string | null>
+export type Errors = Record<string, string | null>;
 
 /** Tarjeta de formulario con el panel de marca en desktop. */
 export function AuthLayout({
@@ -41,5 +41,5 @@ export function AuthLayout({
         <p className={styles.version}>{APP_VERSION}</p>
       </div>
     </OnboardingShell>
-  )
+  );
 }

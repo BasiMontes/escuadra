@@ -1,30 +1,30 @@
-import type { ReactNode } from 'react'
-import { BadgeCheck, ChevronRight, LogOut, SlidersHorizontal, SquarePen, Trophy } from 'lucide-react'
-import { Link } from '@platform/navigation/router'
-import { BallIcon } from '@platform/design/BallIcon'
-import { Card } from '@platform/design/Card'
-import { ErrorNotice, Skeleton } from '@platform/design/States'
-import { useLoad } from '@platform/data/hooks'
-import { useSignOut } from '@platform/data/useSignOut'
-import { AppShell } from '@platform/layouts/AppShell'
-import { useEntryState } from '@platform/navigation/entryState'
-import { formatNumber } from '@platform/domain/game'
-import styles from './Perfil.module.css'
+import type { ReactNode } from 'react';
+import { BadgeCheck, ChevronRight, LogOut, SlidersHorizontal, SquarePen, Trophy } from 'lucide-react';
+import { Link } from '@platform/navigation/router';
+import { BallIcon } from '@platform/design/BallIcon';
+import { Card } from '@platform/design/Card';
+import { ErrorNotice, Skeleton } from '@platform/design/States';
+import { useLoad } from '@platform/data/hooks';
+import { useSignOut } from '@platform/data/useSignOut';
+import { AppShell } from '@platform/layouts/AppShell';
+import { useEntryState } from '@platform/navigation/entryState';
+import { formatNumber } from '@platform/domain/game';
+import styles from './Perfil.module.css';
 
-const MENU: Array<{ id: string; label: string; to: string; icon: ReactNode }> = [
+const MENU: Array<{ id: string, label: string, to: string, icon: ReactNode }> = [
   { id: 'editar', label: 'Editar perfil', to: '/perfil/editar', icon: <SquarePen /> },
   { id: 'logros', label: 'Mis logros', to: '/perfil/logros', icon: <Trophy /> },
   { id: 'retos', label: 'Mis retos', to: '/perfil/retos', icon: <BallIcon /> },
   { id: 'ajustes', label: 'Ajustes', to: '/ajustes', icon: <SlidersHorizontal /> },
-]
+];
 
 export function Perfil() {
-  const saved = useEntryState<boolean>('perfil-guardado')
+  const saved = useEntryState<boolean>('perfil-guardado');
   const { data, error, loading, reload } = useLoad(async (r) => {
-    const [me, stats] = await Promise.all([r.getMe(), r.getStats()])
-    return { me, stats }
-  })
-  const { signOut, failed: signOutFailed } = useSignOut()
+    const [me, stats] = await Promise.all([r.getMe(), r.getStats()]);
+    return { me, stats };
+  });
+  const { signOut, failed: signOutFailed } = useSignOut();
 
   return (
     <AppShell tab="perfil" title="Perfil">
@@ -65,7 +65,7 @@ export function Perfil() {
           <nav className={styles.menu} aria-labelledby="perfil-menu-titulo">
             <h2 id="perfil-menu-titulo">Menú de jugador</h2>
             <ul>
-              {MENU.map((item) => (
+              {MENU.map(item => (
                 <li key={item.id}>
                   <Link to={item.to} className={styles.item} data-testid={`perfil-menu-${item.id}`}>
                     <span aria-hidden="true">{item.icon}</span>
@@ -93,5 +93,5 @@ export function Perfil() {
         </div>
       )}
     </AppShell>
-  )
+  );
 }

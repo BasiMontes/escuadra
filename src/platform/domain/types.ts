@@ -1,8 +1,8 @@
 /** Tipos del dominio. Coinciden con las tablas propuestas para Supabase. */
 
-export type Difficulty = 'facil' | 'medio' | 'dificil'
+export type Difficulty = 'facil' | 'medio' | 'dificil';
 
-export type Competition = {
+export interface Competition {
   id: string
   slug: string
   name: string
@@ -10,7 +10,7 @@ export type Competition = {
   short: string
 }
 
-export type Profile = {
+export interface Profile {
   id: string
   username: string
   email: string
@@ -21,7 +21,7 @@ export type Profile = {
   showInRanking: boolean
 }
 
-export type UserSettings = {
+export interface UserSettings {
   difficulty: Difficulty
   hintsPerDay: 1 | 2 | 3
   competitions: string[]
@@ -30,7 +30,7 @@ export type UserSettings = {
   notifFriends: boolean
 }
 
-export type UserStats = {
+export interface UserStats {
   streak: number
   hintsLeft: number
   matchesPlayed: number
@@ -45,11 +45,11 @@ export type UserStats = {
   notificationResponseRate: number
 }
 
-export type ChallengeOption = { label: 'A' | 'B' | 'C' | 'D'; text: string }
+export interface ChallengeOption { label: 'A' | 'B' | 'C' | 'D', text: string }
 
-export type ChallengeStatus = 'pendiente' | 'aprobado' | 'rechazado'
+export type ChallengeStatus = 'pendiente' | 'aprobado' | 'rechazado';
 
-export type Challenge = {
+export interface Challenge {
   id: string
   kind: 'oficial' | 'usuario'
   answerType: 'opciones' | 'libre'
@@ -71,16 +71,16 @@ export type Challenge = {
 }
 
 /** Estado del usuario frente a un reto en la lista de Retos */
-export type ChallengeProgress = 'nuevo' | 'en-curso' | 'hecho'
+export type ChallengeProgress = 'nuevo' | 'en-curso' | 'hecho';
 
-export type ChallengeState = {
+export interface ChallengeState {
   progress: ChallengeProgress
   /** Pistas usadas en el intento que cuenta (el primero) o en el que está en marcha */
   hintsUsed: number
 }
 
 /** Tarjeta de un reto de la comunidad en la pantalla En curso */
-export type CommunityChallenge = {
+export interface CommunityChallenge {
   id: string
   competitionId: string
   title: string
@@ -90,14 +90,14 @@ export type CommunityChallenge = {
 }
 
 /** Intento en marcha: el reloj y las pistas reveladas sobreviven a salir de la pantalla */
-export type OpenAttempt = {
+export interface OpenAttempt {
   challengeId: string
   /** Momento de inicio en milisegundos (Date.now) */
   startedAt: number
   revealedHints: string[]
 }
 
-export type AttemptResult = {
+export interface AttemptResult {
   challengeId: string
   isCorrect: boolean
   timedOut: boolean
@@ -109,7 +109,7 @@ export type AttemptResult = {
   isFirst: boolean
 }
 
-export type RankingRow = {
+export interface RankingRow {
   rank: number
   userId: string
   username: string
@@ -118,9 +118,9 @@ export type RankingRow = {
   points: number
 }
 
-export type AchievementState = 'desbloqueado' | 'en-progreso' | 'bloqueado'
+export type AchievementState = 'desbloqueado' | 'en-progreso' | 'bloqueado';
 
-export type Achievement = {
+export interface Achievement {
   code: string
   name: string
   description: string
@@ -132,7 +132,7 @@ export type Achievement = {
   unlockedMessage?: string
 }
 
-export type NewChallengeDraft = {
+export interface NewChallengeDraft {
   title: string
   description: string
   type: 'libre'
@@ -144,7 +144,7 @@ export type NewChallengeDraft = {
 }
 
 /** Aviso del panel de la campana */
-export type NotificationItem = {
+export interface NotificationItem {
   id: string
   kind: 'reto' | 'logro'
   title: string

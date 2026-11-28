@@ -1,32 +1,33 @@
-import { useState, type FormEvent } from 'react'
-import { useLocation, useNavigate } from '@platform/navigation/router'
-import { Button } from '@platform/design/Button'
-import { SelectField, TextArea, TextField } from '@platform/design/Field'
-import { useLoad } from '@platform/data/hooks'
-import { CHALLENGE_LIMITS, validateChallengeQuestion, validateChallengeTitle } from '@platform/domain/validation'
-import { CrearLayout } from './CrearLayout'
-import { useCrear } from './crearState'
-import { focusFirstError } from './focusFirstError'
-import styles from './PasoInformacion.module.css'
+import { useState } from 'react';
+import type { FormEvent } from 'react';
+import { useLocation, useNavigate } from '@platform/navigation/router';
+import { Button } from '@platform/design/Button';
+import { SelectField, TextArea, TextField } from '@platform/design/Field';
+import { useLoad } from '@platform/data/hooks';
+import { CHALLENGE_LIMITS, validateChallengeQuestion, validateChallengeTitle } from '@platform/domain/validation';
+import { CrearLayout } from './CrearLayout';
+import { useCrear } from './crearState';
+import { focusFirstError } from './focusFirstError';
+import styles from './PasoInformacion.module.css';
 
 /** Paso 1: título, pregunta, tipo y liga. */
 export function PasoInformacion() {
-  const { draft, update } = useCrear()
-  const navigate = useNavigate()
+  const { draft, update } = useCrear();
+  const navigate = useNavigate();
   // La primera entrada del historial de la app tiene la clave "default"
-  const hasHistory = useLocation().key !== 'default'
-  const { data: competitions } = useLoad((r) => r.getCompetitions())
-  const [errors, setErrors] = useState<{ title?: string; question?: string }>({})
+  const hasHistory = useLocation().key !== 'default';
+  const { data: competitions } = useLoad(async r => r.getCompetitions());
+  const [errors, setErrors] = useState<{ title?: string, question?: string }>({});
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
-    e.preventDefault()
+    e.preventDefault();
     const next = {
       title: validateChallengeTitle(draft.title) ?? undefined,
       question: validateChallengeQuestion(draft.question) ?? undefined,
-    }
-    setErrors(next)
-    if (next.title || next.question) return focusFirstError(e.currentTarget)
-    navigate('/crear/2')
+    };
+    setErrors(next);
+    if (next.title || next.question) { return focusFirstError(e.currentTarget); }
+    navigate('/crear/2');
   }
 
   return (
@@ -42,8 +43,8 @@ export function PasoInformacion() {
           placeholder="Ej. Finales de Champions"
           value={draft.title}
           onChange={(e) => {
-            update({ title: e.target.value })
-            setErrors((x) => ({ ...x, title: undefined }))
+            update({ title: e.target.value });
+            setErrors(x => ({ ...x, title: undefined }));
           }}
           error={errors.title}
           maxLength={CHALLENGE_LIMITS.titleMax}
@@ -55,8 +56,8 @@ export function PasoInformacion() {
           hint="Escribe la pregunta que verán los jugadores."
           value={draft.question}
           onChange={(e) => {
-            update({ question: e.target.value })
-            setErrors((x) => ({ ...x, question: undefined }))
+            update({ question: e.target.value });
+            setErrors(x => ({ ...x, question: undefined }));
           }}
           error={errors.question}
           maxLength={CHALLENGE_LIMITS.questionMax}
@@ -73,9 +74,9 @@ export function PasoInformacion() {
           />
           <SelectField
             label="Liga"
-            options={(competitions ?? []).map((c) => ({ value: c.id, label: c.name }))}
+            options={(competitions ?? []).map(c => ({ value: c.id, label: c.name }))}
             value={draft.competitionId}
-            onValueChange={(competitionId) => update({ competitionId })}
+            onValueChange={competitionId => update({ competitionId })}
             data-testid="crear-liga"
           />
         </div>
@@ -84,5 +85,5 @@ export function PasoInformacion() {
         </Button>
       </form>
     </CrearLayout>
-  )
+  );
 }

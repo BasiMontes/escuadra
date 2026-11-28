@@ -1,17 +1,17 @@
-import { Clock, Lightbulb, Play, Trophy, Users } from 'lucide-react'
-import { useParams } from '@platform/navigation/router'
-import { Button } from '@platform/design/Button'
-import { Card } from '@platform/design/Card'
-import { EmptyCard, ErrorNotice, Skeleton } from '@platform/design/States'
-import { DifficultyTag } from '@platform/design/Tag'
-import { useLoad } from '@platform/data/hooks'
-import type { Challenge, ChallengeState } from '@platform/domain/types'
-import { AppShell } from '@platform/layouts/AppShell'
-import { CHALLENGE_SECONDS, formatNumber } from '@platform/domain/game'
-import styles from './RetoDetalle.module.css'
+import { Clock, Lightbulb, Play, Trophy, Users } from 'lucide-react';
+import { useParams } from '@platform/navigation/router';
+import { Button } from '@platform/design/Button';
+import { Card } from '@platform/design/Card';
+import { EmptyCard, ErrorNotice, Skeleton } from '@platform/design/States';
+import { DifficultyTag } from '@platform/design/Tag';
+import { useLoad } from '@platform/data/hooks';
+import type { Challenge, ChallengeState } from '@platform/domain/types';
+import { AppShell } from '@platform/layouts/AppShell';
+import { CHALLENGE_SECONDS, formatNumber } from '@platform/domain/game';
+import styles from './RetoDetalle.module.css';
 
 export function RetoDetalle() {
-  const { id = '' } = useParams()
+  const { id = '' } = useParams();
   const { data, error, loading, reload } = useLoad(
     async (r) => {
       const [challenge, competitions, states, me] = await Promise.all([
@@ -19,37 +19,39 @@ export function RetoDetalle() {
         r.getCompetitions(),
         r.getChallengeStates(),
         r.getMe(),
-      ])
-      if (!challenge) return { found: null }
-      const competition = competitions.find((c) => c.id === challenge.competitionId)?.short ?? ''
-      const state: ChallengeState = states[id] ?? { progress: 'nuevo', hintsUsed: 0 }
-      return { found: { challenge, competition, state, own: challenge.createdBy === me.id } }
+      ]);
+      if (!challenge) { return { found: null }; }
+      const competition = competitions.find(c => c.id === challenge.competitionId)?.short ?? '';
+      const state: ChallengeState = states[id] ?? { progress: 'nuevo', hintsUsed: 0 };
+      return { found: { challenge, competition, state, own: challenge.createdBy === me.id } };
     },
     [id],
-  )
+  );
 
   return (
     <AppShell tab="retos" title="Detalle del reto" parent="/retos" mobileBg="white">
       {error && <ErrorNotice message="No se ha podido cargar el reto." onRetry={reload} />}
       {loading && <Skeleton height={460} />}
-      {data &&
-        (data.found ? (
-          <Detalle {...data.found} />
-        ) : (
-          <EmptyCard message="No encontramos este reto." actionLabel="Ver otros retos" to="/retos" />
-        ))}
+      {data
+        && (data.found
+          ? (
+              <Detalle {...data.found} />
+            )
+          : (
+              <EmptyCard message="No encontramos este reto." actionLabel="Ver otros retos" to="/retos" />
+            ))}
     </AppShell>
-  )
+  );
 }
 
-const ACTION_LABEL = { nuevo: 'Comenzar reto', 'en-curso': 'Seguir reto', hecho: 'Reintentar jugada' }
+const ACTION_LABEL = { 'nuevo': 'Comenzar reto', 'en-curso': 'Seguir reto', 'hecho': 'Reintentar jugada' };
 
 /** Estado de moderación que ve quien creó el reto */
 const OWN_NOTE = {
   pendiente: 'Es tu reto y está pendiente de revisión.',
   aprobado: 'Es tu reto: ya está aprobado, pero no puedes jugarlo.',
   rechazado: 'Es tu reto y ha sido rechazado.',
-}
+};
 
 function Detalle({
   challenge,
@@ -66,7 +68,7 @@ function Detalle({
     ? OWN_NOTE[challenge.status]
     : state.progress === 'hecho'
       ? 'Ya has completado este reto: el reintento no suma puntos.'
-      : null
+      : null;
 
   return (
     <div className={styles.screen}>
@@ -103,21 +105,23 @@ function Detalle({
       </Card>
 
       <div className={styles.side}>
-        {!own ? (
-          <Button
-            to={`/retos/${challenge.id}/jugar`}
-            block
-            iconLeft={<Play />}
-            className={styles.start}
-            data-testid="detalle-comenzar"
-          >
-            {ACTION_LABEL[state.progress]}
-          </Button>
-        ) : (
-          <Button variant="disabled" block className={styles.start} data-testid="detalle-comenzar">
-            {ACTION_LABEL.nuevo}
-          </Button>
-        )}
+        {!own
+          ? (
+              <Button
+                to={`/retos/${challenge.id}/jugar`}
+                block
+                iconLeft={<Play />}
+                className={styles.start}
+                data-testid="detalle-comenzar"
+              >
+                {ACTION_LABEL[state.progress]}
+              </Button>
+            )
+          : (
+              <Button variant="disabled" block className={styles.start} data-testid="detalle-comenzar">
+                {ACTION_LABEL.nuevo}
+              </Button>
+            )}
         {note && (
           <p className={styles.note} data-testid="detalle-aviso">
             {note}
@@ -130,5 +134,5 @@ function Detalle({
         )}
       </div>
     </div>
-  )
+  );
 }

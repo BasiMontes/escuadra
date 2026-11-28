@@ -1,24 +1,24 @@
-import { useSearchParams } from '@platform/navigation/router'
-import { Card } from '@platform/design/Card'
-import { IconBox, ProgressBar } from '@platform/design/Controls'
-import { EmptyCard, ErrorNotice, Skeleton } from '@platform/design/States'
-import { Tag } from '@platform/design/Tag'
-import { useLoad } from '@platform/data/hooks'
-import type { Achievement } from '@platform/domain/types'
-import { AppShell } from '@platform/layouts/AppShell'
-import { formatNumber } from '@platform/domain/game'
-import { LogroDesbloqueado } from './LogroDesbloqueado'
-import { ACHIEVEMENT_ICONS, achievementLabel, achievementTones } from './achievementStyle'
-import styles from './Logros.module.css'
+import { useSearchParams } from '@platform/navigation/router';
+import { Card } from '@platform/design/Card';
+import { IconBox, ProgressBar } from '@platform/design/Controls';
+import { EmptyCard, ErrorNotice, Skeleton } from '@platform/design/States';
+import { Tag } from '@platform/design/Tag';
+import { useLoad } from '@platform/data/hooks';
+import type { Achievement } from '@platform/domain/types';
+import { AppShell } from '@platform/layouts/AppShell';
+import { formatNumber } from '@platform/domain/game';
+import { LogroDesbloqueado } from './LogroDesbloqueado';
+import { ACHIEVEMENT_ICONS, achievementLabel, achievementTones } from './achievementStyle';
+import styles from './Logros.module.css';
 
 export function Logros() {
   // "?nuevo=codigo" enseña el aviso de un logro recién desbloqueado
-  const [params, setParams] = useSearchParams()
+  const [params, setParams] = useSearchParams();
   const { data, error, loading, reload } = useLoad(async (r) => {
-    const [achievements, stats] = await Promise.all([r.getAchievements(), r.getStats()])
-    return { achievements, stats }
-  })
-  const fresh = data?.achievements.find((a) => a.code === params.get('nuevo') && a.state === 'desbloqueado')
+    const [achievements, stats] = await Promise.all([r.getAchievements(), r.getStats()]);
+    return { achievements, stats };
+  });
+  const fresh = data?.achievements.find(a => a.code === params.get('nuevo') && a.state === 'desbloqueado');
 
   return (
     <AppShell tab="perfil" title="Mis logros" parent="/perfil" narrow>
@@ -37,27 +37,29 @@ export function Logros() {
             </div>
           </dl>
 
-          {data.achievements.length > 0 ? (
-            <ul className={styles.list}>
-              {data.achievements.map((achievement) => (
-                <li key={achievement.code}>
-                  <AchievementCard achievement={achievement} />
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <EmptyCard message="Todavía no tienes logros." actionLabel="Ir al inicio" to="/inicio" />
-          )}
+          {data.achievements.length > 0
+            ? (
+                <ul className={styles.list}>
+                  {data.achievements.map(achievement => (
+                    <li key={achievement.code}>
+                      <AchievementCard achievement={achievement} />
+                    </li>
+                  ))}
+                </ul>
+              )
+            : (
+                <EmptyCard message="Todavía no tienes logros." actionLabel="Ir al inicio" to="/inicio" />
+              )}
         </div>
       )}
       {fresh && <LogroDesbloqueado achievement={fresh} onClose={() => setParams({}, { replace: true })} />}
     </AppShell>
-  )
+  );
 }
 
 function AchievementCard({ achievement }: { achievement: Achievement }) {
-  const tones = achievementTones(achievement)
-  const locked = achievement.state === 'bloqueado'
+  const tones = achievementTones(achievement);
+  const locked = achievement.state === 'bloqueado';
 
   return (
     <Card
@@ -85,5 +87,5 @@ function AchievementCard({ achievement }: { achievement: Achievement }) {
         />
       </div>
     </Card>
-  )
+  );
 }

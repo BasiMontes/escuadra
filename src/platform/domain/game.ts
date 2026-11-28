@@ -2,20 +2,20 @@
  * Reglas de juego de Escuadra (ver el documento de análisis, sección "Reglas de juego").
  * La versión de servidor (función `submit_attempt` en Supabase) debe dar los mismos resultados.
  */
-import type { Challenge, Difficulty } from './types'
+import type { Challenge, Difficulty } from './types';
 
-export const CHALLENGE_SECONDS = 20
-export const HINT_PENALTY = 30
-export const DIFFICULTY_MULTIPLIER: Record<Difficulty, number> = { facil: 1, medio: 1.5, dificil: 2 }
+export const CHALLENGE_SECONDS = 20;
+export const HINT_PENALTY = 30;
+export const DIFFICULTY_MULTIPLIER: Record<Difficulty, number> = { facil: 1, medio: 1.5, dificil: 2 };
 
 /** Pistas que quedan hoy: cambiar el límite diario no devuelve las ya usadas. */
 export function hintsBalance(perDay: number, usedToday: number): number {
-  return Math.max(0, perDay - usedToday)
+  return Math.max(0, perDay - usedToday);
 }
 
 /** Solo los retos oficiales cuentan para el ranking y la racha; los de la comunidad son entretenimiento. */
 export function countsForRanking(kind: Challenge['kind']): boolean {
-  return kind === 'oficial'
+  return kind === 'oficial';
 }
 
 /**
@@ -30,12 +30,12 @@ export function scoreAttempt(opts: {
   hintsUsed: number
   isCorrect: boolean
 }): number {
-  const { basePoints, difficulty, timeSeconds, hintsUsed, isCorrect } = opts
-  if (!isCorrect) return 0
-  const t = Math.min(Math.max(timeSeconds, 0), CHALLENGE_SECONDS)
-  if (t >= CHALLENGE_SECONDS) return 0
-  const raw = Math.round((basePoints * DIFFICULTY_MULTIPLIER[difficulty] * (CHALLENGE_SECONDS - t)) / CHALLENGE_SECONDS)
-  return Math.max(0, raw - HINT_PENALTY * Math.max(0, hintsUsed))
+  const { basePoints, difficulty, timeSeconds, hintsUsed, isCorrect } = opts;
+  if (!isCorrect) { return 0; }
+  const t = Math.min(Math.max(timeSeconds, 0), CHALLENGE_SECONDS);
+  if (t >= CHALLENGE_SECONDS) { return 0; }
+  const raw = Math.round((basePoints * DIFFICULTY_MULTIPLIER[difficulty] * (CHALLENGE_SECONDS - t)) / CHALLENGE_SECONDS);
+  return Math.max(0, raw - HINT_PENALTY * Math.max(0, hintsUsed));
 }
 
 /**
@@ -49,23 +49,23 @@ export function normalizeAnswer(text: string): string {
     .toLowerCase()
     .replace(/[^\p{Letter}\p{Number}\s]/gu, '')
     .replace(/\s+/g, ' ')
-    .trim()
+    .trim();
 }
 
 export function answersMatch(given: string, expected: string): boolean {
-  const a = normalizeAnswer(given)
-  return a.length > 0 && a === normalizeAnswer(expected)
+  const a = normalizeAnswer(given);
+  return a.length > 0 && a === normalizeAnswer(expected);
 }
 
 /** Fecha YYYY-MM-DD en hora de Madrid. */
 export function madridDate(d: Date = new Date()): string {
-  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d)
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
 }
 
 function addDays(isoDate: string, days: number): string {
-  const [y, m, d] = isoDate.split('-').map(Number)
-  const dt = new Date(Date.UTC(y, m - 1, d + days))
-  return dt.toISOString().slice(0, 10)
+  const [y, m, d] = isoDate.split('-').map(Number);
+  const dt = new Date(Date.UTC(y, m - 1, d + days));
+  return dt.toISOString().slice(0, 10);
 }
 
 /**
@@ -73,18 +73,18 @@ function addDays(isoDate: string, days: number): string {
  * Si hoy aún no se ha jugado, la racha de ayer sigue viva.
  */
 export function computeStreak(playedDays: Iterable<string>, today: string): number {
-  const days = new Set(playedDays)
-  let cursor = days.has(today) ? today : addDays(today, -1)
-  let streak = 0
+  const days = new Set(playedDays);
+  let cursor = days.has(today) ? today : addDays(today, -1);
+  let streak = 0;
   while (days.has(cursor)) {
-    streak += 1
-    cursor = addDays(cursor, -1)
+    streak += 1;
+    cursor = addDays(cursor, -1);
   }
-  return streak
+  return streak;
 }
 
 /** Tiempo hasta el próximo lunes 00:00 en Madrid (reinicio del ranking semanal). */
-export function untilWeeklyReset(now: Date = new Date()): { hours: number; minutes: number; seconds: number } {
+export function untilWeeklyReset(now: Date = new Date()): { hours: number, minutes: number, seconds: number } {
   const parts = Object.fromEntries(
     new Intl.DateTimeFormat('en-GB', {
       timeZone: 'Europe/Madrid',
@@ -95,31 +95,31 @@ export function untilWeeklyReset(now: Date = new Date()): { hours: number; minut
       hourCycle: 'h23',
     })
       .formatToParts(now)
-      .map((p) => [p.type, p.value]),
-  )
-  const order = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun']
-  const dayIdx = order.indexOf(parts.weekday)
-  const elapsed = dayIdx * 86400 + Number(parts.hour) * 3600 + Number(parts.minute) * 60 + Number(parts.second)
-  const left = 7 * 86400 - elapsed
-  return { hours: Math.floor(left / 3600), minutes: Math.floor((left % 3600) / 60), seconds: left % 60 }
+      .map(p => [p.type, p.value]),
+  );
+  const order = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+  const dayIdx = order.indexOf(parts.weekday);
+  const elapsed = dayIdx * 86400 + Number(parts.hour) * 3600 + Number(parts.minute) * 60 + Number(parts.second);
+  const left = 7 * 86400 - elapsed;
+  return { hours: Math.floor(left / 3600), minutes: Math.floor((left % 3600) / 60), seconds: left % 60 };
 }
 
-const nf = new Intl.NumberFormat('es-ES', { useGrouping: 'always' } as Intl.NumberFormatOptions)
+const nf = new Intl.NumberFormat('es-ES', { useGrouping: 'always' });
 /** Formato español con separador de miles siempre: 1.248, 4.920. */
 export function formatNumber(n: number): string {
-  return nf.format(n)
+  return nf.format(n);
 }
 
 /** Segundos con un decimal como mucho, en formato español: 5, 10,4. */
 export function formatSeconds(seconds: number): string {
-  return new Intl.NumberFormat('es-ES', { maximumFractionDigits: 1 }).format(seconds)
+  return new Intl.NumberFormat('es-ES', { maximumFractionDigits: 1 }).format(seconds);
 }
 
 /** Fecha de un reto (YYYY-MM-DD) como en el diseño: "03 Marzo". */
 export function formatChallengeDate(isoDate: string): string {
-  const date = new Date(`${isoDate}T12:00:00Z`)
-  const month = new Intl.DateTimeFormat('es-ES', { month: 'long', timeZone: 'UTC' }).format(date)
-  return `${isoDate.slice(8, 10)} ${month.charAt(0).toUpperCase()}${month.slice(1)}`
+  const date = new Date(`${isoDate}T12:00:00Z`);
+  const month = new Intl.DateTimeFormat('es-ES', { month: 'long', timeZone: 'UTC' }).format(date);
+  return `${isoDate.slice(8, 10)} ${month.charAt(0).toUpperCase()}${month.slice(1)}`;
 }
 
 /**
@@ -127,5 +127,5 @@ export function formatChallengeDate(isoDate: string): string {
  * permite el saldo del día, sin pasar de las que tiene el reto.
  */
 export function hintSlots(totalHints: number, revealed: number, hintsLeft: number): number {
-  return Math.min(totalHints, revealed + Math.max(0, hintsLeft))
+  return Math.min(totalHints, revealed + Math.max(0, hintsLeft));
 }

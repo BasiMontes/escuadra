@@ -1,44 +1,46 @@
-import { useState } from 'react'
-import { LayoutDashboard, Share2, Trophy } from 'lucide-react'
-import { Navigate } from '@platform/navigation/router'
-import { Button } from '@platform/design/Button'
-import { Card } from '@platform/design/Card'
-import { IconBox } from '@platform/design/Controls'
-import { Tag } from '@platform/design/Tag'
-import { useLoad } from '@platform/data/hooks'
-import { formatNumber } from '@platform/domain/game'
-import { DIFFICULTY_LABEL } from '@platform/domain/labels'
-import { CHALLENGE_LIMITS } from '@platform/domain/validation'
-import { CrearLayout } from './CrearLayout'
-import { useCrear, type PublishedChallenge } from './crearState'
-import styles from './PasoPublicado.module.css'
+import { useState } from 'react';
+import { LayoutDashboard, Share2, Trophy } from 'lucide-react';
+import { Navigate } from '@platform/navigation/router';
+import { Button } from '@platform/design/Button';
+import { Card } from '@platform/design/Card';
+import { IconBox } from '@platform/design/Controls';
+import { Tag } from '@platform/design/Tag';
+import { useLoad } from '@platform/data/hooks';
+import { formatNumber } from '@platform/domain/game';
+import { DIFFICULTY_LABEL } from '@platform/domain/labels';
+import { CHALLENGE_LIMITS } from '@platform/domain/validation';
+import { CrearLayout } from './CrearLayout';
+import { useCrear } from './crearState';
+import type { PublishedChallenge } from './crearState';
+import styles from './PasoPublicado.module.css';
 
 /** Paso 4: resumen del reto enviado a revisión. */
 export function PasoPublicado() {
-  const { published } = useCrear()
-  if (!published) return <Navigate to="/crear/1" replace />
-  return <Resumen {...published} />
+  const { published } = useCrear();
+  if (!published) { return <Navigate to="/crear/1" replace />; }
+  return <Resumen {...published} />;
 }
 
 function Resumen({ id, challenge }: PublishedChallenge) {
-  const { data: competitions } = useLoad((r) => r.getCompetitions())
-  const [shareMessage, setShareMessage] = useState('')
-  const league = competitions?.find((c) => c.id === challenge.competitionId)?.name
+  const { data: competitions } = useLoad(async r => r.getCompetitions());
+  const [shareMessage, setShareMessage] = useState('');
+  const league = competitions?.find(c => c.id === challenge.competitionId)?.name;
 
   /** Hoja de compartir del sistema y, si no existe, copia el enlace. */
   async function share() {
-    const url = `${window.location.origin}/retos/${id}`
+    const url = `${window.location.origin}/retos/${id}`;
     try {
       if (navigator.share) {
-        await navigator.share({ title: 'Escuadra', text: `Juega mi reto "${challenge.title}"`, url })
-        return
+        await navigator.share({ title: 'Escuadra', text: `Juega mi reto "${challenge.title}"`, url });
+        return;
       }
-      await navigator.clipboard.writeText(url)
-      setShareMessage('Enlace copiado.')
-    } catch (error) {
+      await navigator.clipboard.writeText(url);
+      setShareMessage('Enlace copiado.');
+    }
+    catch (error) {
       // Cerrar la hoja de compartir no es un fallo
-      if ((error as Error).name === 'AbortError') return
-      setShareMessage(`No se ha podido compartir. Copia este enlace: ${url}`)
+      if ((error as Error).name === 'AbortError') { return; }
+      setShareMessage(`No se ha podido compartir. Copia este enlace: ${url}`);
     }
   }
 
@@ -48,7 +50,7 @@ function Resumen({ id, challenge }: PublishedChallenge) {
     ['Puntos', formatNumber(challenge.basePoints)],
     ['Pistas', `${challenge.hints.length}/${CHALLENGE_LIMITS.hintsMax}`],
     ['Estado', 'Pendiente de revisión'],
-  ]
+  ];
 
   return (
     <CrearLayout step={4} title="Reto publicado" subtitle="Aquí tienes un resumen del reto que has creado.">
@@ -103,5 +105,5 @@ function Resumen({ id, challenge }: PublishedChallenge) {
         </p>
       </div>
     </CrearLayout>
-  )
+  );
 }

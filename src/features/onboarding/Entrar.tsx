@@ -1,37 +1,41 @@
-import { useState, type FormEvent } from 'react'
-import { Link, useNavigate } from '@platform/navigation/router'
-import { Button } from '@platform/design/Button'
-import { TextField } from '@platform/design/Field'
-import { useRepository } from '@platform/data/hooks'
-import { validateEmail } from '@platform/domain/validation'
-import styles from './Onboarding.module.css'
-import { AuthLayout, type Errors } from './AuthLayout'
+import { useState } from 'react';
+import type { FormEvent } from 'react';
+import { Link, useNavigate } from '@platform/navigation/router';
+import { Button } from '@platform/design/Button';
+import { TextField } from '@platform/design/Field';
+import { useRepository } from '@platform/data/hooks';
+import { validateEmail } from '@platform/domain/validation';
+import styles from './Onboarding.module.css';
+import { AuthLayout } from './AuthLayout';
+import type { Errors } from './AuthLayout';
 
 export function Entrar() {
-  const repo = useRepository()
-  const navigate = useNavigate()
-  const [values, setValues] = useState({ email: '', password: '' })
-  const [errors, setErrors] = useState<Errors>({})
-  const [formError, setFormError] = useState<string | null>(null)
-  const [sending, setSending] = useState(false)
+  const repo = useRepository();
+  const navigate = useNavigate();
+  const [values, setValues] = useState({ email: '', password: '' });
+  const [errors, setErrors] = useState<Errors>({});
+  const [formError, setFormError] = useState<string | null>(null);
+  const [sending, setSending] = useState(false);
 
   async function onSubmit(e: FormEvent) {
-    e.preventDefault()
+    e.preventDefault();
     const next: Errors = {
       email: validateEmail(values.email),
       password: values.password ? null : 'Escribe tu contraseña.',
-    }
-    setErrors(next)
-    if (Object.values(next).some(Boolean)) return
-    setSending(true)
-    setFormError(null)
+    };
+    setErrors(next);
+    if (Object.values(next).some(Boolean)) { return; }
+    setSending(true);
+    setFormError(null);
     try {
-      await repo.signIn({ email: values.email.trim(), password: values.password })
-      navigate('/inicio')
-    } catch (err) {
-      setFormError((err as Error).message)
-    } finally {
-      setSending(false)
+      await repo.signIn({ email: values.email.trim(), password: values.password });
+      navigate('/inicio');
+    }
+    catch (err) {
+      setFormError((err as Error).message);
+    }
+    finally {
+      setSending(false);
     }
   }
 
@@ -40,7 +44,7 @@ export function Entrar() {
       step={null}
       title="¡Hola de nuevo!"
       subtitle="Inicia sesión para seguir jugando"
-      links={
+      links={(
         <>
           <p>
             <Link to="/recuperar" data-testid="entrar-olvide">
@@ -54,7 +58,7 @@ export function Entrar() {
             </Link>
           </p>
         </>
-      }
+      )}
     >
       <form className={styles.form} onSubmit={onSubmit} noValidate>
         <TextField
@@ -64,7 +68,7 @@ export function Entrar() {
           placeholder="tu@correo.com"
           autoComplete="email"
           value={values.email}
-          onChange={(e) => setValues((v) => ({ ...v, email: e.target.value }))}
+          onChange={e => setValues(v => ({ ...v, email: e.target.value }))}
           error={errors.email ?? undefined}
           data-testid="entrar-email"
         />
@@ -75,7 +79,7 @@ export function Entrar() {
           placeholder="********"
           autoComplete="current-password"
           value={values.password}
-          onChange={(e) => setValues((v) => ({ ...v, password: e.target.value }))}
+          onChange={e => setValues(v => ({ ...v, password: e.target.value }))}
           error={errors.password ?? undefined}
           data-testid="entrar-contrasena"
         />
@@ -89,5 +93,5 @@ export function Entrar() {
         </Button>
       </form>
     </AuthLayout>
-  )
+  );
 }

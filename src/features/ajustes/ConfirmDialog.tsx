@@ -1,8 +1,8 @@
-import { useEffect, useRef } from 'react'
-import { Button } from '@platform/design/Button'
-import styles from './ConfirmDialog.module.css'
+import { useEffect, useRef } from 'react';
+import { Button } from '@platform/design/Button';
+import styles from './ConfirmDialog.module.css';
 
-type Props = {
+interface Props {
   title: string
   message: string
   confirmLabel: string
@@ -13,11 +13,11 @@ type Props = {
 
 /** Confirmación de una acción sin vuelta atrás. El foco empieza en "Cancelar". */
 export function ConfirmDialog({ title, message, confirmLabel, onConfirm, onCancel, busy = false }: Props) {
-  const ref = useRef<HTMLDialogElement>(null)
+  const ref = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
-    if (ref.current && !ref.current.open) ref.current.showModal()
-  }, [])
+    if (ref.current && !ref.current.open) { ref.current.showModal(); }
+  }, []);
 
   return (
     <dialog
@@ -26,8 +26,8 @@ export function ConfirmDialog({ title, message, confirmLabel, onConfirm, onCance
       aria-labelledby="confirmar-titulo"
       aria-describedby="confirmar-mensaje"
       onCancel={(e) => {
-        e.preventDefault()
-        onCancel()
+        e.preventDefault();
+        onCancel();
       }}
       data-testid="confirmar-dialogo"
     >
@@ -42,5 +42,5 @@ export function ConfirmDialog({ title, message, confirmLabel, onConfirm, onCance
         </Button>
       </div>
     </dialog>
-  )
+  );
 }

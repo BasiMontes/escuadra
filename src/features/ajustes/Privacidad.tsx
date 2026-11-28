@@ -1,19 +1,19 @@
-import { useState } from 'react'
-import { Download, Trash2 } from 'lucide-react'
-import { BlockTitle } from '@platform/design/BlockTitle'
-import { Card } from '@platform/design/Card'
-import { RadioDot, Toggle } from '@platform/design/Controls'
-import { ErrorNotice, Skeleton } from '@platform/design/States'
-import { useLoad, useRepository } from '@platform/data/hooks'
-import type { Profile } from '@platform/domain/types'
-import { AppShell } from '@platform/layouts/AppShell'
-import { formatNumber } from '@platform/domain/game'
-import { buildTextPdf } from './pdf'
-import { DeleteAccountDialog } from './DeleteAccountDialog'
-import styles from './Privacidad.module.css'
+import { useState } from 'react';
+import { Download, Trash2 } from 'lucide-react';
+import { BlockTitle } from '@platform/design/BlockTitle';
+import { Card } from '@platform/design/Card';
+import { RadioDot, Toggle } from '@platform/design/Controls';
+import { ErrorNotice, Skeleton } from '@platform/design/States';
+import { useLoad, useRepository } from '@platform/data/hooks';
+import type { Profile } from '@platform/domain/types';
+import { AppShell } from '@platform/layouts/AppShell';
+import { formatNumber } from '@platform/domain/game';
+import { buildTextPdf } from './pdf';
+import { DeleteAccountDialog } from './DeleteAccountDialog';
+import styles from './Privacidad.module.css';
 
 export function Privacidad() {
-  const { data, error, loading, reload } = useLoad((r) => r.getMe())
+  const { data, error, loading, reload } = useLoad(async r => r.getMe());
 
   return (
     <AppShell tab="perfil" title="Privacidad" parent="/ajustes" narrow>
@@ -21,40 +21,41 @@ export function Privacidad() {
       {loading && <Skeleton height={420} />}
       {data && <Opciones profile={data} />}
     </AppShell>
-  )
+  );
 }
 
-type Patch = Partial<Pick<Profile, 'isPublic' | 'showInRanking'>>
+type Patch = Partial<Pick<Profile, 'isPublic' | 'showInRanking'>>;
 
 const VISIBILITY = [
   { id: 'publico', value: true, title: 'Perfil público', text: 'Todos pueden ver tus trofeos y estadísticas.' },
   { id: 'privado', value: false, title: 'Perfil privado', text: 'Solo tú puedes ver tu progreso actual.' },
-]
+];
 
 function Opciones({ profile }: { profile: Profile }) {
-  const repo = useRepository()
-  const [values, setValues] = useState(profile)
-  const [failed, setFailed] = useState<{ message: string; retry: () => void } | null>(null)
-  const [status, setStatus] = useState('')
-  const [deleting, setDeleting] = useState(false)
+  const repo = useRepository();
+  const [values, setValues] = useState(profile);
+  const [failed, setFailed] = useState<{ message: string, retry: () => void } | null>(null);
+  const [status, setStatus] = useState('');
+  const [deleting, setDeleting] = useState(false);
 
   /** Cambia al momento y vuelve atrás si no se puede guardar. */
   async function save(patch: Patch) {
-    const previous = values
-    setFailed(null)
-    setValues((v) => ({ ...v, ...patch }))
+    const previous = values;
+    setFailed(null);
+    setValues(v => ({ ...v, ...patch }));
     try {
-      await repo.updateMe(patch)
-    } catch {
-      setValues(previous)
-      setFailed({ message: 'No se ha podido guardar el cambio.', retry: () => void save(patch) })
+      await repo.updateMe(patch);
+    }
+    catch {
+      setValues(previous);
+      setFailed({ message: 'No se ha podido guardar el cambio.', retry: () => void save(patch) });
     }
   }
 
   async function download() {
-    setFailed(null)
+    setFailed(null);
     try {
-      const [me, stats] = await Promise.all([repo.getMe(), repo.getStats()])
+      const [me, stats] = await Promise.all([repo.getMe(), repo.getStats()]);
       const pdf = buildTextPdf('Escuadra - Mis datos', [
         `Usuario: ${me.username}`,
         `Correo: ${me.email}`,
@@ -67,17 +68,18 @@ function Opciones({ profile }: { profile: Profile }) {
         `Puntos totales: ${formatNumber(stats.totalPoints)}`,
         `Posición global: ${formatNumber(stats.globalRank)}`,
         `Racha actual: ${formatNumber(stats.streak)}`,
-      ])
-      const url = URL.createObjectURL(new Blob([pdf], { type: 'application/pdf' }))
-      const link = document.createElement('a')
-      link.href = url
-      link.download = 'escuadra-mis-datos.pdf'
-      link.click()
+      ]);
+      const url = URL.createObjectURL(new Blob([pdf], { type: 'application/pdf' }));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'escuadra-mis-datos.pdf';
+      link.click();
       // El navegador necesita un instante para empezar la descarga
-      setTimeout(() => URL.revokeObjectURL(url), 1000)
-      setStatus('Informe descargado.')
-    } catch {
-      setFailed({ message: 'No se ha podido generar el informe.', retry: () => void download() })
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      setStatus('Informe descargado.');
+    }
+    catch {
+      setFailed({ message: 'No se ha podido generar el informe.', retry: () => void download() });
     }
   }
 
@@ -94,7 +96,7 @@ function Opciones({ profile }: { profile: Profile }) {
           <legend>
             <BlockTitle size="sm">Visibilidad de perfil</BlockTitle>
           </legend>
-          {VISIBILITY.map((option) => (
+          {VISIBILITY.map(option => (
             <label key={option.id} className={styles.row}>
               <input
                 type="radio"
@@ -125,7 +127,7 @@ function Opciones({ profile }: { profile: Profile }) {
             </span>
             <Toggle
               checked={values.showInRanking}
-              onChange={(v) => void save({ showInRanking: v })}
+              onChange={v => void save({ showInRanking: v })}
               label="Aparecer en ranking"
               data-testid="privacidad-aparecer"
             />
@@ -162,5 +164,5 @@ function Opciones({ profile }: { profile: Profile }) {
       </section>
       {deleting && <DeleteAccountDialog onClose={() => setDeleting(false)} />}
     </div>
-  )
+  );
 }

@@ -1,17 +1,17 @@
-import type { ReactNode } from 'react'
-import type { Difficulty } from '@platform/domain/types'
-import { DIFFICULTY_LABEL } from '@platform/domain/labels'
-import { cx } from './cx'
-import styles from './Tag.module.css'
+import type { ReactNode } from 'react';
+import type { Difficulty } from '@platform/domain/types';
+import { DIFFICULTY_LABEL } from '@platform/domain/labels';
+import { cx } from './cx';
+import styles from './Tag.module.css';
 
-export type TagTone = 'black' | 'yellow' | 'mint' | 'red' | 'slate' | 'white' | 'blue' | 'peach' | 'green' | 'locked'
+export type TagTone = 'black' | 'yellow' | 'mint' | 'red' | 'slate' | 'white' | 'blue' | 'peach' | 'green' | 'locked';
 
-type Props = {
-  tone?: TagTone
-  size?: 'sm' | 'md'
-  icon?: ReactNode
-  children: ReactNode
-  className?: string
+interface Props {
+  'tone'?: TagTone
+  'size'?: 'sm' | 'md'
+  'icon'?: ReactNode
+  'children': ReactNode
+  'className'?: string
   'data-testid'?: string
 }
 
@@ -22,10 +22,10 @@ export function Tag({ tone = 'black', size = 'sm', icon, children, className, ..
       {icon && <span className={styles.icon} aria-hidden="true">{icon}</span>}
       {children}
     </span>
-  )
+  );
 }
 
-const DIFFICULTY_TONE: Record<Difficulty, TagTone> = { facil: 'mint', medio: 'yellow', dificil: 'red' }
+const DIFFICULTY_TONE: Record<Difficulty, TagTone> = { facil: 'mint', medio: 'yellow', dificil: 'red' };
 
 export function DifficultyTag({
   level,
@@ -40,5 +40,5 @@ export function DifficultyTag({
     <Tag tone={DIFFICULTY_TONE[level]} size={size} className={className} data-testid={`tag-dificultad-${level}`}>
       {DIFFICULTY_LABEL[level]}
     </Tag>
-  )
+  );
 }

@@ -1,33 +1,35 @@
-import { Play, Timer } from 'lucide-react'
-import { useParams } from '@platform/navigation/router'
-import { Button } from '@platform/design/Button'
-import { Card } from '@platform/design/Card'
-import { EmptyCard, ErrorNotice, Skeleton } from '@platform/design/States'
-import { IconBox } from '@platform/design/Controls'
-import { Tag } from '@platform/design/Tag'
-import { useLoad } from '@platform/data/hooks'
-import type { Challenge } from '@platform/domain/types'
-import { AppShell } from '@platform/layouts/AppShell'
-import { CHALLENGE_SECONDS, HINT_PENALTY, formatNumber } from '@platform/domain/game'
-import { DIFFICULTY_LABEL } from '@platform/domain/labels'
-import styles from './RetoIntro.module.css'
+import { Play, Timer } from 'lucide-react';
+import { useParams } from '@platform/navigation/router';
+import { Button } from '@platform/design/Button';
+import { Card } from '@platform/design/Card';
+import { EmptyCard, ErrorNotice, Skeleton } from '@platform/design/States';
+import { IconBox } from '@platform/design/Controls';
+import { Tag } from '@platform/design/Tag';
+import { useLoad } from '@platform/data/hooks';
+import type { Challenge } from '@platform/domain/types';
+import { AppShell } from '@platform/layouts/AppShell';
+import { CHALLENGE_SECONDS, formatNumber, HINT_PENALTY } from '@platform/domain/game';
+import { DIFFICULTY_LABEL } from '@platform/domain/labels';
+import styles from './RetoIntro.module.css';
 
 export function RetoIntro() {
-  const { id = '' } = useParams()
-  const { data, error, loading, reload } = useLoad(async (r) => ({ challenge: await r.getChallenge(id) }), [id])
+  const { id = '' } = useParams();
+  const { data, error, loading, reload } = useLoad(async r => ({ challenge: await r.getChallenge(id) }), [id]);
 
   return (
     <AppShell tab="inicio" title="Reto del día" parent={`/retos/${id}`} mobileBg="game" narrow>
       {error && <ErrorNotice message="No se ha podido cargar el reto." onRetry={reload} />}
       {loading && <Skeleton height={520} />}
-      {data &&
-        (data.challenge ? (
-          <Intro challenge={data.challenge} />
-        ) : (
-          <EmptyCard message="No encontramos este reto." actionLabel="Ver otros retos" to="/retos" />
-        ))}
+      {data
+        && (data.challenge
+          ? (
+              <Intro challenge={data.challenge} />
+            )
+          : (
+              <EmptyCard message="No encontramos este reto." actionLabel="Ver otros retos" to="/retos" />
+            ))}
     </AppShell>
-  )
+  );
 }
 
 function Intro({ challenge }: { challenge: Challenge }) {
@@ -90,5 +92,5 @@ function Intro({ challenge }: { challenge: Challenge }) {
         </Button>
       </div>
     </div>
-  )
+  );
 }

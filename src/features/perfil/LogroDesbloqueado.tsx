@@ -1,18 +1,18 @@
-import { useEffect, useRef } from 'react'
-import { Star, Sun } from 'lucide-react'
-import { Button } from '@platform/design/Button'
-import { IconBox } from '@platform/design/Controls'
-import type { Achievement } from '@platform/domain/types'
-import { ACHIEVEMENT_ICONS } from './achievementStyle'
-import styles from './LogroDesbloqueado.module.css'
+import { useEffect, useRef } from 'react';
+import { Star, Sun } from 'lucide-react';
+import { Button } from '@platform/design/Button';
+import { IconBox } from '@platform/design/Controls';
+import type { Achievement } from '@platform/domain/types';
+import { ACHIEVEMENT_ICONS } from './achievementStyle';
+import styles from './LogroDesbloqueado.module.css';
 
 /** Aviso a pantalla completa. El diálogo nativo atrapa el foco y bloquea el fondo. */
-export function LogroDesbloqueado({ achievement, onClose }: { achievement: Achievement; onClose: () => void }) {
-  const ref = useRef<HTMLDialogElement>(null)
+export function LogroDesbloqueado({ achievement, onClose }: { achievement: Achievement, onClose: () => void }) {
+  const ref = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
-    if (ref.current && !ref.current.open) ref.current.showModal()
-  }, [])
+    if (ref.current && !ref.current.open) { ref.current.showModal(); }
+  }, []);
 
   return (
     <dialog
@@ -21,8 +21,8 @@ export function LogroDesbloqueado({ achievement, onClose }: { achievement: Achie
       aria-labelledby="logro-titulo"
       aria-describedby="logro-mensaje"
       onCancel={(e) => {
-        e.preventDefault()
-        onClose()
+        e.preventDefault();
+        onClose();
       }}
       data-testid="logro-aviso"
     >
@@ -46,5 +46,5 @@ export function LogroDesbloqueado({ achievement, onClose }: { achievement: Achie
         </Button>
       </div>
     </dialog>
-  )
+  );
 }

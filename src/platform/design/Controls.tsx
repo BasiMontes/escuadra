@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react'
-import { cx } from './cx'
-import styles from './Controls.module.css'
+import type { ReactNode } from 'react';
+import { cx } from './cx';
+import styles from './Controls.module.css';
 
 /** Interruptor cuadrado del diseño (Notificaciones, Privacidad). */
 export function Toggle({
@@ -9,9 +9,9 @@ export function Toggle({
   label,
   'data-testid': testId,
 }: {
-  checked: boolean
-  onChange: (v: boolean) => void
-  label: string
+  'checked': boolean
+  'onChange': (v: boolean) => void
+  'label': string
   'data-testid'?: string
 }) {
   return (
@@ -26,17 +26,17 @@ export function Toggle({
     >
       <span className={styles.knob} />
     </button>
-  )
+  );
 }
 
 /** Punto de radio con borde grueso. Solo visual: el control real lo pone quien lo usa. */
-export function RadioDot({ checked, inverted = false }: { checked: boolean; inverted?: boolean }) {
-  return <span className={cx(styles.radio, checked && styles.radioOn, inverted && styles.radioInverted)} aria-hidden="true" />
+export function RadioDot({ checked, inverted = false }: { checked: boolean, inverted?: boolean }) {
+  return <span className={cx(styles.radio, checked && styles.radioOn, inverted && styles.radioInverted)} aria-hidden="true" />;
 }
 
 /** Casilla cuadrada (lista de competiciones). Solo visual. */
 export function CheckSquare({ checked }: { checked: boolean }) {
-  return <span className={cx(styles.check, checked && styles.checkOn)} aria-hidden="true" />
+  return <span className={cx(styles.check, checked && styles.checkOn)} aria-hidden="true" />;
 }
 
 /** Barra de progreso con borde negro (temporizador, pasos de Crear reto, logros). */
@@ -55,7 +55,7 @@ export function ProgressBar({
   /** Línea vertical negra al final del relleno */
   divider?: boolean
 }) {
-  const pct = Math.max(0, Math.min(1, value)) * 100
+  const pct = Math.max(0, Math.min(1, value)) * 100;
   return (
     <div
       className={cx(styles.bar, styles[`h-${height}`])}
@@ -70,11 +70,11 @@ export function ProgressBar({
         style={{ width: `${pct}%` }}
       />
     </div>
-  )
+  );
 }
 
 /** Barra de tres segmentos del onboarding: los completados en negro. */
-export function StepBar({ total = 3, current }: { total?: number; current: number }) {
+export function StepBar({ total = 3, current }: { total?: number, current: number }) {
   return (
     <ol className={styles.steps} aria-label={`Paso ${current} de ${total}`}>
       {Array.from({ length: total }, (_, i) => (
@@ -83,7 +83,7 @@ export function StepBar({ total = 3, current }: { total?: number; current: numbe
         </li>
       ))}
     </ol>
-  )
+  );
 }
 
 /** Recuadro cuadrado con icono (iconos de tarjeta, ajustes, notificaciones). */
@@ -102,5 +102,5 @@ export function IconBox({
     <span className={cx(styles.iconBox, styles[`ib-${tone}`], shadow && styles.ibShadow)} style={{ width: size, height: size }} aria-hidden="true">
       {children}
     </span>
-  )
+  );
 }

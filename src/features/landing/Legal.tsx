@@ -1,6 +1,6 @@
-import { Card } from '@platform/design/Card'
-import { Button } from '@platform/design/Button'
-import styles from './Legal.module.css'
+import { Card } from '@platform/design/Card';
+import { Button } from '@platform/design/Button';
+import styles from './Legal.module.css';
 
 /** Hueco de los textos legales: todavía no están redactados. */
 export function Legal({ title }: { title: string }) {
@@ -14,5 +14,5 @@ export function Legal({ title }: { title: string }) {
         </Button>
       </Card>
     </main>
-  )
+  );
 }

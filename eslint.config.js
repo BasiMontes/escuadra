@@ -24,6 +24,13 @@ export default antfu(
     ...BASE_ESLINT_OPTIONS,
     react: true,
     nextjs: true,
+    rules: {
+      ...BASE_ESLINT_OPTIONS.rules,
+      // Its autofix splits JSX sentences and drops the space before an expression ("Top5 %").
+      'style/jsx-one-expression-per-line': 'off',
+      // Import order decides CSS Module load order: sorting it changes which of two equal rules wins.
+      'perfectionist/sort-imports': 'off',
+    },
     // Files a CLI writes and rewrites in its own layout. Never autofix them: an automatic fix once turned a
     // shadcn `useMemo` callback async and broke the component. Oxlint still checks the layer rules there.
     ignores: [
@@ -31,26 +38,6 @@ export default antfu(
       'supabase/config.toml',
       'src/platform/ui/**',
       'modules/**',
-      // Temporary: code carried over from the Vite app, linted by Oxlint and type-checked meanwhile.
-      // Removed with the layer reorganisation (tasks/plan.md, task 15).
-      'src/features/catalogo/**',
-      'src/features/inicio/**',
-      'src/features/landing/**',
-      'src/features/ajustes/**',
-      'src/features/ranking/**',
-      'src/features/perfil/**',
-      'src/features/crear/**',
-      'src/features/retos/**',
-      'src/features/juego/**',
-      'src/features/onboarding/**',
-      'src/platform/data/**',
-      'src/platform/design/**',
-      'src/platform/domain/**',
-      'src/platform/layouts/**',
-      'src/platform/navigation/**',
-      'src/adapters/mock/**',
-      'e2e/**',
-      'playwright.config.ts',
     ],
   },
   CLI_IMPORT_CLOSURE,

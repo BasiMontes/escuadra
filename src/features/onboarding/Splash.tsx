@@ -1,15 +1,15 @@
-import { useEffect } from 'react'
-import { useNavigate } from '@platform/navigation/router'
-import { Logo } from '@platform/design/Logo'
-import styles from './Onboarding.module.css'
+import { useEffect } from 'react';
+import { useNavigate } from '@platform/navigation/router';
+import { Logo } from '@platform/design/Logo';
+import styles from './Onboarding.module.css';
 
 /** Pantalla de carga. Pasa sola al registro a los 1,5 s, o al tocarla. */
-export function Splash({ next = '/registro', delay = 1500 }: { next?: string; delay?: number }) {
-  const navigate = useNavigate()
+export function Splash({ next = '/registro', delay = 1500 }: { next?: string, delay?: number }) {
+  const navigate = useNavigate();
   useEffect(() => {
-    const t = window.setTimeout(() => navigate(next, { replace: true }), delay)
-    return () => window.clearTimeout(t)
-  }, [navigate, next, delay])
+    const t = window.setTimeout(navigate, delay, next, { replace: true });
+    return () => window.clearTimeout(t);
+  }, [navigate, next, delay]);
 
   return (
     <button
@@ -24,5 +24,5 @@ export function Splash({ next = '/registro', delay = 1500 }: { next?: string; de
         Escuadra
       </span>
     </button>
-  )
+  );
 }

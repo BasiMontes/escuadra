@@ -1,16 +1,16 @@
-import { ArrowRight, Clock, Compass, Flame, Lightbulb, Star } from 'lucide-react'
-import { Button } from '@platform/design/Button'
-import { Card } from '@platform/design/Card'
-import { Tag } from '@platform/design/Tag'
-import { useLoad } from '@platform/data/hooks'
-import { AppShell } from '@platform/layouts/AppShell'
-import styles from './Home.module.css'
+import { ArrowRight, Clock, Compass, Flame, Lightbulb, Star } from 'lucide-react';
+import { Button } from '@platform/design/Button';
+import { Card } from '@platform/design/Card';
+import { Tag } from '@platform/design/Tag';
+import { useLoad } from '@platform/data/hooks';
+import { AppShell } from '@platform/layouts/AppShell';
+import styles from './Home.module.css';
 
 export function Home() {
   const { data } = useLoad(async (r) => {
-    const [me, stats, daily] = await Promise.all([r.getMe(), r.getStats(), r.getDailyChallenge()])
-    return { me, stats, daily }
-  })
+    const [me, stats, daily] = await Promise.all([r.getMe(), r.getStats(), r.getDailyChallenge()]);
+    return { me, stats, daily };
+  });
 
   return (
     <AppShell tab="inicio" title="Inicio">
@@ -74,5 +74,5 @@ export function Home() {
         </div>
       )}
     </AppShell>
-  )
+  );
 }

@@ -1,51 +1,54 @@
-import { useRef, useState, type FormEvent } from 'react'
-import { Link } from '@platform/navigation/router'
-import { Button } from '@platform/design/Button'
-import { Card } from '@platform/design/Card'
-import { TextField } from '@platform/design/Field'
-import { PasswordRules } from '@platform/design/PasswordRules'
-import { useRepository } from '@platform/data/hooks'
-import { AppShell } from '@platform/layouts/AppShell'
-import { validatePassword } from '@platform/domain/validation'
-import styles from './Contrasena.module.css'
+import { useRef, useState } from 'react';
+import type { FormEvent } from 'react';
+import { Link } from '@platform/navigation/router';
+import { Button } from '@platform/design/Button';
+import { Card } from '@platform/design/Card';
+import { TextField } from '@platform/design/Field';
+import { PasswordRules } from '@platform/design/PasswordRules';
+import { useRepository } from '@platform/data/hooks';
+import { AppShell } from '@platform/layouts/AppShell';
+import { validatePassword } from '@platform/domain/validation';
+import styles from './Contrasena.module.css';
 
-const EMPTY = { current: '', next: '', confirm: '' }
+const EMPTY = { current: '', next: '', confirm: '' };
 
 export function Contrasena() {
-  const repo = useRepository()
-  const sending = useRef(false)
-  const [values, setValues] = useState(EMPTY)
-  const [confirmTouched, setConfirmTouched] = useState(false)
-  const [busy, setBusy] = useState(false)
-  const [formError, setFormError] = useState<string | null>(null)
-  const [done, setDone] = useState(false)
+  const repo = useRepository();
+  const sending = useRef(false);
+  const [values, setValues] = useState(EMPTY);
+  const [confirmTouched, setConfirmTouched] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
+  const [done, setDone] = useState(false);
 
-  const mismatch =
-    values.confirm !== values.next && values.confirm !== '' && (confirmTouched || values.confirm.length >= values.next.length)
-  const repeated = values.next !== '' && values.next === values.current
-  const ready = values.current !== '' && !validatePassword(values.next) && values.next === values.confirm && !repeated
+  const mismatch
+    = values.confirm !== values.next && values.confirm !== '' && (confirmTouched || values.confirm.length >= values.next.length);
+  const repeated = values.next !== '' && values.next === values.current;
+  const ready = values.current !== '' && !validatePassword(values.next) && values.next === values.confirm && !repeated;
 
   const set = (key: keyof typeof EMPTY) => (e: { target: { value: string } }) => {
-    setValues((v) => ({ ...v, [key]: e.target.value }))
-    setFormError(null)
-    setDone(false)
-  }
+    setValues(v => ({ ...v, [key]: e.target.value }));
+    setFormError(null);
+    setDone(false);
+  };
 
   async function onSubmit(e: FormEvent) {
-    e.preventDefault()
-    if (!ready || sending.current) return
-    sending.current = true
-    setBusy(true)
+    e.preventDefault();
+    if (!ready || sending.current) { return; }
+    sending.current = true;
+    setBusy(true);
     try {
-      await repo.changePassword({ current: values.current, next: values.next })
-      setValues(EMPTY)
-      setConfirmTouched(false)
-      setDone(true)
-    } catch (err) {
-      setFormError((err as Error).message)
-    } finally {
-      sending.current = false
-      setBusy(false)
+      await repo.changePassword({ current: values.current, next: values.next });
+      setValues(EMPTY);
+      setConfirmTouched(false);
+      setDone(true);
+    }
+    catch (err) {
+      setFormError((err as Error).message);
+    }
+    finally {
+      sending.current = false;
+      setBusy(false);
     }
   }
 
@@ -109,5 +112,5 @@ export function Contrasena() {
         </form>
       </Card>
     </AppShell>
-  )
+  );
 }
