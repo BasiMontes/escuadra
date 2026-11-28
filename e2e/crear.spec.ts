@@ -304,6 +304,7 @@ test.describe('Crear reto · accesibilidad', () => {
 
   test('paso 4', async ({ page }) => {
     await publicar(page);
+    await expect(page).toHaveTitle('Escuadra');
     await expectNoSeriousA11y(page);
   });
 });
