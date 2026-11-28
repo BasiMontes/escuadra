@@ -65,19 +65,20 @@ Los hooks de git de la plantilla ya están activos en esta copia (`core.hooksPat
 
 ### Para retomar (cierre del 2026-11-27)
 
-Rama `migracion/salto-2b`, sin subir. Las tareas 12 a 14 tienen commits; queda **sin commit** la
-limpieza final de la 14 (referencias a `src/spa` en configuración y guías, y estas notas).
+Rama `migracion/salto-2b`, sin subir. Las tareas 12 a 15 están terminadas.
 
-1. ~~Comprobar WebKit~~ **Resuelto el 2026-11-28**: 690 pasan y ningún fallo, con carga media cercana
-   a 9. Los 5 tiempos agotados del cierre se debían a la máquina cargada (16 a 20). Chromium (692) y
-   las 74 capturas están en verde sobre ese mismo código.
-2. Commit de la limpieza.
-3. Tarea 15 y PR del salto 2b.
+1. ~~Comprobar WebKit~~ **Resuelto el 2026-11-28**: los 5 tiempos agotados del cierre se debían a la
+   máquina cargada.
+2. ~~Commit de la limpieza~~ **Hecho el 2026-11-28**.
+3. ~~Tarea 15~~ **Hecha el 2026-11-28**: sin exclusiones temporales y con dos reglas de estilo
+   desactivadas (ver las trampas de `escuadra-context`). En verde `lint:check`, `check:all`, Chromium
+   (692), Safari (690) y las 74 capturas.
+4. PR del salto 2b.
 
 - [x] 12. Mapa de capas: [`mapa-capas.md`](mapa-capas.md), aprobado el 2026-11-27
 - [x] 13. Mover lo compartido
 - [x] 14. Mover las pantallas
-- [ ] 15. Formato y comprobaciones completas
+- [x] 15. Formato y comprobaciones completas
 - [ ] Punto de control D: migración terminada
 
 ## Después del salto 1
