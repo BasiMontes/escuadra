@@ -2,8 +2,10 @@
 
 ## Organización
 
-Las capas están en marcha (ver `tasks/mapa-capas.md`): las pantallas siguen en `src/spa/screens/`;
-lo compartido ya está repartido. Los imports entre capas usan `@platform/*`, `@adapters/*` y `@features/*`.
+Cuatro capas, y cada una solo importa de las de debajo (ver `tasks/mapa-capas.md`): `src/app`,
+`src/features`, `src/adapters` y `src/platform`. Entre capas se importa con `@platform/*`,
+`@adapters/*` y `@features/*`; de un bloque solo se importa su puerta (`@features/<bloque>`), y un
+bloque nuevo se anota con `bun run guard:manifest`.
 
 - `src/app/`: una ruta por pantalla, que solo reexporta el componente. `providers.tsx` pinta la app
   únicamente en el navegador y mantiene los datos de ejemplo entre rutas; los layouts de `onboarding`
@@ -19,7 +21,7 @@ lo compartido ya está repartido. Los imports entre capas usan `@platform/*`, `@
   (`yellow`, `game`, `white`). Con `parent` muestra la flecha de volver: vuelve a la pantalla anterior
   y, si se entró directamente, sube a `parent`. La llevan las pantallas que no son pestaña, salvo la
   de juego.
-- `src/spa/layouts/OnboardingShell.tsx`: pantallas sin navegación (patrón de fondo, botón volver, barra
+- `src/features/onboarding/OnboardingShell.tsx`: pantallas sin navegación (patrón de fondo, botón volver, barra
   de pasos) y `StickyAction` para el botón principal fijo abajo en móvil.
 - `src/platform/domain/`: `types.ts`, contrato `repository.ts`, `game.ts` (reglas de juego) y
   `validation.ts` (usuario, email y contraseña de 8 caracteres, un número y un carácter especial).
@@ -31,14 +33,14 @@ lo compartido ya está repartido. Los imports entre capas usan `@platform/*`, `@
 
 | Bloque | Rutas | Carpeta |
 |--------|-------|---------|
-| Onboarding | Splash, registro, entrar, recuperar, competiciones, configuración y resumen | `screens/onboarding` |
-| Juego | `/retos/:id/intro`, `/retos/:id/jugar`, `/retos/:id/resultado` | `screens/juego` |
-| Retos | `/retos` (filtro `?liga=`), `/retos/:id`, `/retos/en-curso` | `screens/retos` |
-| Crear reto | `/crear/1` a `/crear/4`; la "Descripción" del paso 1 es la pregunta y el borrador vive mientras se está en `/crear` | `screens/crear` |
-| Perfil | Perfil, editar y logros; el aviso de logro se abre con `/perfil/logros?nuevo=<código>` y nada lo lanza solo | `screens/perfil` |
-| Ranking | `/ranking` | `screens/ranking` |
-| Ajustes | Ajustes y sus pantallas, y el panel de avisos de la campana | `screens/ajustes` |
-| Públicas | Home, catálogo `/componentes`, landing `/bienvenida`, legales y 404 | `screens` |
+| Onboarding | Splash, registro, entrar, recuperar, competiciones, configuración y resumen | `features/onboarding` |
+| Juego | `/retos/:id/intro`, `/retos/:id/jugar`, `/retos/:id/resultado` | `features/juego` |
+| Retos | `/retos` (filtro `?liga=`), `/retos/:id`, `/retos/en-curso` | `features/retos` |
+| Crear reto | `/crear/1` a `/crear/4`; la "Descripción" del paso 1 es la pregunta y el borrador vive mientras se está en `/crear` | `features/crear` |
+| Perfil | Perfil, editar y logros; el aviso de logro se abre con `/perfil/logros?nuevo=<código>` y nada lo lanza solo | `features/perfil` |
+| Ranking | `/ranking` | `features/ranking` |
+| Ajustes | Ajustes y sus pantallas, y el panel de avisos de la campana | `features/ajustes` |
+| Públicas | Home, catálogo `/componentes`, landing `/bienvenida`, legales y 404 | `features/inicio`, `features/catalogo`, `features/landing` y `platform/layouts` |
 
 Fuera del diseño:
 
