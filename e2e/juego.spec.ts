@@ -57,6 +57,7 @@ test.describe('Reto en juego', () => {
     // React ejecuta sus efectos en una tarea de MessageChannel: se retrasa para provocar la carrera
     await page.addInitScript(() => {
       const later = window.setTimeout.bind(window);
+      // eslint-disable-next-line ts/unbound-method -- se llama siempre con apply(this)
       const original = MessagePort.prototype.postMessage as (this: MessagePort, ...args: unknown[]) => void;
       MessagePort.prototype.postMessage = function (this: MessagePort, ...args: unknown[]) {
         later(() => original.apply(this, args), 400);

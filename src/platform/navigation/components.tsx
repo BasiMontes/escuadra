@@ -1,15 +1,12 @@
-import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useContext, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import type { ComponentProps, ReactNode } from 'react';
 import NextLink from 'next/link';
-import { useParams as useNextParams, useSearchParams as useNextSearchParams, usePathname, useRouter } from 'next/navigation';
-
-/** Única puerta a la navegación de las pantallas, sobre las rutas de Next. */
+import { useSearchParams as useNextSearchParams, usePathname } from 'next/navigation';
+import { NavigationContext } from './context';
+import { useNavigate } from './hooks';
 
 const KEY = 'escuadraKey';
 const newKey = () => Math.random().toString(36).slice(2, 10);
-
-/** `key` identifica la entrada del historial; vale `default` en la primera que abre la app. */
-const NavigationContext = createContext({ key: 'default', revisit: (_to: string) => {}, keepFirst: () => {} });
 
 export function NavigationProvider({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -71,45 +68,4 @@ export function Navigate({ to }: { to: string, replace: true }) {
   const navigate = useNavigate();
   useEffect(() => navigate(to, { replace: true }), [navigate, to]);
   return null;
-}
-
-export function useNavigate() {
-  const router = useRouter();
-  const { revisit, keepFirst } = useContext(NavigationContext);
-  return useCallback(
-    (to: string | -1, options?: { replace?: boolean }) => {
-      if (to === -1) { return router.back(); }
-      revisit(to);
-      if (options?.replace) {
-        keepFirst();
-        router.replace(to);
-      }
-      else { router.push(to); }
-    },
-    [router, revisit, keepFirst],
-  );
-}
-
-export const useParams = () => useNextParams<Record<string, string>>();
-
-export function useLocation() {
-  const pathname = usePathname();
-  const { key } = useContext(NavigationContext);
-  return { pathname, key };
-}
-
-export function useSearchParams() {
-  const params = useNextSearchParams();
-  const pathname = usePathname();
-  const { keepFirst } = useContext(NavigationContext);
-  // Con la API del historial Next actualiza los parámetros sin pedir la página al servidor
-  const setParams = useCallback(
-    (next: Record<string, string>, options: { replace: true }) => {
-      const query = new URLSearchParams(next).toString();
-      if (options.replace) { keepFirst(); }
-      history[options.replace ? 'replaceState' : 'pushState'](null, '', query ? `${pathname}?${query}` : pathname);
-    },
-    [pathname, keepFirst],
-  );
-  return [params, setParams] as const;
 }

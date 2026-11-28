@@ -55,7 +55,7 @@ export function Contrasena() {
   return (
     <AppShell tab="perfil" title="Cambiar contraseña" parent="/ajustes" narrow>
       <Card className={styles.card}>
-        <form onSubmit={onSubmit} noValidate>
+        <form onSubmit={(e) => { void onSubmit(e); }} noValidate>
           <h2>Seguridad</h2>
           <TextField
             label="Contraseña actual"

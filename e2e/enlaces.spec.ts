@@ -47,7 +47,7 @@ test('ningún enlace lleva a una página que no existe', async ({ page }, info) 
     await page.goto(destino);
     await page.waitForLoadState('networkidle');
     const texto = await page.locator('body').innerText();
-    if (/No encontramos (esta página|este reto)|Pantalla en construcción/i.test(texto)) { rotos.push(destino); }
+    if (/No encontramos (?:esta página|este reto)|Pantalla en construcción/i.test(texto)) { rotos.push(destino); }
   }
   expect(rotos).toEqual([]);
 });

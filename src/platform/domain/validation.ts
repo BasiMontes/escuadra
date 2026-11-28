@@ -95,7 +95,7 @@ export function validateAvatar(file: { type: string, size: number }): string | n
   return null;
 }
 
-export const SUPPORT_MESSAGE_MIN = 10;
+const SUPPORT_MESSAGE_MIN = 10;
 export const SUPPORT_MESSAGE_MAX = 1000;
 
 export function validateSupportMessage(v: string): string | null {

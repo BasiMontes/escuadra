@@ -119,7 +119,7 @@ export function Resumen() {
             </span>
           </li>
         </ul>
-        <Button block className={styles.start} iconRight={<ArrowRight />} onClick={start} data-testid="resumen-empezar">
+        <Button block className={styles.start} iconRight={<ArrowRight />} onClick={() => { void start(); }} data-testid="resumen-empezar">
           Empezar primer reto
         </Button>
       </Card>

@@ -82,7 +82,7 @@ function FormularioNueva({ link }: { link: string | null }) {
   }
 
   return (
-    <form className={styles.form} onSubmit={onSubmit} noValidate>
+    <form className={styles.form} onSubmit={(e) => { void onSubmit(e); }} noValidate>
       {/* Siempre presente para que el lector de pantalla anuncie el cambio */}
       <p role="status" className={done ? styles.formNote : 'visually-hidden'} data-testid="nueva-aviso">
         {done ? 'Contraseña actualizada.' : ''}

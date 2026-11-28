@@ -44,9 +44,9 @@ export function Button(props: AsButton | AsLink) {
   );
   const content = (
     <>
-      {iconLeft && <span className={styles.icon} aria-hidden="true">{iconLeft}</span>}
+      {iconLeft ? <span className={styles.icon} aria-hidden="true">{iconLeft}</span> : null}
       <span className={styles.label}>{children}</span>
-      {iconRight && <span className={styles.icon} aria-hidden="true">{iconRight}</span>}
+      {iconRight ? <span className={styles.icon} aria-hidden="true">{iconRight}</span> : null}
     </>
   );
 

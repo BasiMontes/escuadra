@@ -58,7 +58,7 @@ export function answersMatch(given: string, expected: string): boolean {
 }
 
 /** Fecha YYYY-MM-DD en hora de Madrid. */
-export function madridDate(d: Date = new Date()): string {
+function madridDate(d: Date = new Date()): string {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
 }
 
